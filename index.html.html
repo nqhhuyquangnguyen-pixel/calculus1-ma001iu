@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân Tích &amp; Giải Tự Luận Calculus 1 (MA001IU)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 0.16.11 CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            official: { DEFAULT: '#1e40af', dark: '#1e3a8a', light: '#eff6ff', border: '#bfdbfe' },
+            practice: { DEFAULT: '#d97706', dark: '#b45309', light: '#fffbeb', border: '#fde68a' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #f8fafc; color: #0f172a; }
+    .katex { font-size: 1.05em; }
+    .katex-display { margin: 0.65em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .math-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+    .math-scroll::-webkit-scrollbar { height: 5px; }
+    .math-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .bar-fill { transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .main-tab.active { background-color: #1e40af; color: #fff; box-shadow: 0 2px 8px rgba(30, 64, 175, 0.28); }
+    .chip-active { background-color: #1e40af !important; color: #fff !important; border-color: #1e40af !important; }
+    .chip-active-amber { background-color: #d97706 !important; color: #fff !important; border-color: #d97706 !important; }
+    .pts-badge { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #e2e8f0; color: #334155; margin-left: 6px; white-space: nowrap; }
+    .ans-box { border: 1.5px solid #1e40af; background: #eff6ff; color: #1e3a8a; border-radius: 0.65rem; padding: 0.55rem 0.9rem; font-weight: 600; display: inline-block; margin-top: 0.4rem; }
+    .ans-box-amber { border: 1.5px solid #d97706; background: #fffbeb; color: #92400e; border-radius: 0.65rem; padding: 0.55rem 0.9rem; font-weight: 600; display: inline-block; margin-top: 0.4rem; }
+    @media print {
+      header .no-print, nav.no-print, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .tab-panel { display: block !important; }
+      article, section { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+  <!-- HEADER & BANNER PHÂN LOẠI -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-official-light text-official border border-official-border">MA001IU • ĐHQG-HCM</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">90/90 câu có lời giải KaTeX</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Phân Tích &amp; Giải Tự Luận Calculus 1 (MA001IU)
+          </h1>
+        </div>
+        <button onclick="window.print()" class="no-print self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          In / Xuất PDF
+        </button>
+      </div>
+
+      <!-- Banner phân loại 2 nhóm tài liệu -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
+        <div class="rounded-xl bg-official-light border border-official-border px-4 py-2.5 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-official text-white font-bold text-[11px] uppercase tracking-wide">Đề thi chính thức</span>
+            <span class="font-bold text-official-dark">7 đề · 120 phút/đề · 70 câu</span>
+          </div>
+          <p class="text-slate-700 leading-snug">
+            HK1 2020–21, HK3 2021–22, HK3 2022–23, HK1 2024–25, HK3 2024–25
+            <em class="text-slate-500">(lưu ý: tiêu đề đề ghi Midterm nhưng 10 câu/120 phút bao quát toàn bộ kiến thức Final)</em>,
+            HK1 2025–26, HK2 2025–26.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-practice-light border border-practice-border px-4 py-2.5 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-practice text-white font-bold text-[11px] uppercase tracking-wide">ĐỀ LUYỆN TẬP — KHÔNG PHẢI ĐỀ THI CHÍNH THỨC</span>
+            <span class="font-bold text-practice-dark">2 đề · 90 phút/đề · 20 câu</span>
+          </div>
+          <p class="text-amber-900 leading-snug">
+            <strong>Practice Final Paper A</strong> &amp; <strong>Practice Final Paper B</strong> (có sẵn Answer Key gốc từ bộ đề ôn tập).
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Main Tabs -->
+      <nav class="no-print flex flex-wrap gap-2 mt-4" role="tablist">
+        <button data-tab="overview" onclick="switchTab('overview')" class="main-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          1. Tổng quan &amp; Tần suất
+        </button>
+        <button data-tab="byType" onclick="switchTab('byType')" class="main-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          2. Lọc theo 12 Dạng bài
+        </button>
+        <button data-tab="byPaper" onclick="switchTab('byPaper')" class="main-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          3. Giải Tự Luận Theo Đề (90/90)
+        </button>
+        <button data-tab="cheatsheet" onclick="switchTab('cheatsheet')" class="main-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          4. Khung phương pháp &amp; Tờ A4
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ================= TAB 1: TỔNG QUAN & TẦN SUẤT ================= -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Bộ lọc nguồn thống kê -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Nguồn thống kê tần suất</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Chọn nhóm đề để cập nhật tự động 4 thẻ KPI và biểu đồ cột ngang.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="statSourceBtns">
+          <button onclick="setStatSource('all')" data-src="all" class="chip-active px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 transition-all">Tất cả 9 đề</button>
+          <button onclick="setStatSource('official')" data-src="official" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-official-border bg-official-light text-official transition-all">Chỉ 7 đề chính thức</button>
+          <button onclick="setStatSource('practice')" data-src="practice" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-practice-border bg-practice-light text-practice-dark transition-all">Chỉ 2 đề luyện tập</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Số đề thống kê</p>
+          <p id="kpiPapers" class="text-2xl sm:text-3xl font-extrabold text-official mt-1">9</p>
+          <p id="kpiPapersSub" class="text-xs text-slate-500 mt-1">7 chính thức + 2 luyện tập</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Tổng số câu hỏi</p>
+          <p id="kpiQuestions" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">90</p>
+          <p class="text-xs text-slate-500 mt-1">Mỗi đề gồm 10 câu (100đ)</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Dạng chắc chắn ra (100%)</p>
+          <p id="kpiCertain" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">3</p>
+          <p id="kpiCertainSub" class="text-xs text-rose-600 mt-1">Xuất hiện ở 100% đề đang chọn</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Lời giải tự luận đầy đủ</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">90/90</p>
+          <p class="text-xs text-emerald-700 mt-1">Chuẩn Answer Key + KaTeX</p>
+        </div>
+      </div>
+
+      <!-- Biểu đồ thanh ngang -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Biểu đồ tần suất xuất hiện 12 dạng bài</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">Màu sắc thể hiện mức độ ưu tiên ôn tập: Đỏ (100%), Cam (≥75%), Xanh dương (≥50%), Xám (&lt;50%).</p>
+        <div id="overviewBarChart" class="space-y-3"></div>
+      </div>
+
+      <!-- Bảng tổng hợp 12 dạng -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Bảng tổng hợp tần suất &amp; trạng thái lời giải mẫu (Paper A &amp; B)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3 font-bold">STT</th>
+                <th class="px-4 py-3 font-bold">Dạng bài</th>
+                <th class="px-4 py-3 font-bold text-center">Official /7</th>
+                <th class="px-4 py-3 font-bold text-center">Practice /2</th>
+                <th class="px-4 py-3 font-bold text-center">Tổng /9</th>
+                <th class="px-4 py-3 font-bold">Các kỳ xuất hiện</th>
+                <th class="px-4 py-3 font-bold">Lời giải mẫu Paper A &amp; B</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Đối chiếu Paper A & B vs Phần còn thiếu -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-5">
+          <h3 class="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">✓</span>
+            Có đủ lời giải mẫu trong Paper A &amp; B (10 mảng)
+          </h3>
+          <ul class="space-y-1.5 text-sm text-emerald-950 list-disc pl-5">
+            <li><strong>L'Hôpital:</strong> A1, A2b, B1</li>
+            <li><strong>FTC1 (Đạo hàm tích phân):</strong> A2a, B2</li>
+            <li><strong>Tích phân từng phần:</strong> A3, B3</li>
+            <li><strong>Phân thức hữu tỉ:</strong> A4</li>
+            <li><strong>Đổi biến:</strong> B4</li>
+            <li><strong>Tích phân suy rộng loại 1 &amp; 2:</strong> A5, B5</li>
+            <li><strong>Diện tích theo $x$ &amp; $y$:</strong> A6, B6</li>
+            <li><strong>Thể tích Disc &amp; Cylindrical Shells:</strong> A7, B7</li>
+            <li><strong>Tối ưu hóa / Khảo sát hàm số:</strong> A8, B8</li>
+            <li><strong>Trapezoidal Rule (A9), Độ dài cung chính xác (B9), Net Change &amp; Avg Value (A10, B10a), Newton 1 bước (B10b)</strong></li>
+          </ul>
+        </div>
+
+        <div class="bg-amber-50/80 rounded-2xl border border-amber-300 p-5">
+          <h3 class="text-base font-bold text-amber-900 mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-practice text-white text-xs flex items-center justify-center">!</span>
+            Còn thiếu trong Paper A &amp; B (5 mảng — ĐÃ giải bổ sung ở Tab 3)
+          </h3>
+          <ol class="space-y-2 text-sm text-amber-950 list-decimal pl-5">
+            <li><strong>Định lý MVT / Rolle</strong> (xuất hiện <strong>5/7</strong> đề chính thức)</li>
+            <li><strong>Tốc độ liên quan / Related Rates</strong> (xuất hiện <strong>4/7</strong> đề chính thức)</li>
+            <li><strong>Quy tắc Simpson</strong> (xuất hiện <strong>2/7</strong> đề chính thức: HK1 2020–21 Q8 &amp; HK2 2025–26 Q10)</li>
+            <li><strong>Xét hội tụ tích phân suy rộng bằng tiêu chuẩn so sánh</strong> (Limit Comparison / Comparison Test)</li>
+            <li><strong>Tính chất tích phân hàm chẵn/lẻ</strong> (HK1 2020–21 Q3a)</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: LỌC THEO 12 DẠNG BÀI ================= -->
+    <section id="tab-byType" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Lọc câu hỏi theo 12 Dạng bài</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Chọn dạng bài, nguồn đề hoặc gõ từ khóa để xem đề bài và mở lời giải tự luận ngay tại chỗ.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="typeSourceBtns">
+            <button onclick="setTypeSource('all')" data-tsrc="all" class="chip-active px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Tất cả</button>
+            <button onclick="setTypeSource('official')" data-tsrc="official" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-official-border bg-official-light text-official">Đề thi chính thức</button>
+            <button onclick="setTypeSource('practice')" data-tsrc="practice" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-practice-border bg-practice-light text-practice-dark">Đề luyện tập</button>
+          </div>
+        </div>
+
+        <input id="typeSearchInput" type="text" oninput="renderByType()" placeholder="Tìm câu hỏi, mã đề (ví dụ: HK1 2025-26, A2, Newton, Simpson, Rolle, sin, ln)..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-official/30 focus:border-official" />
+
+        <div id="typeChips" class="flex flex-wrap gap-2"></div>
+        <div id="typeCountStatus" class="text-xs font-semibold text-slate-500"></div>
+      </div>
+
+      <div id="typeQuestionsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ================= TAB 3: GIẢI TỰ LUẬN THEO ĐỀ (90/90) ================= -->
+    <section id="tab-byPaper" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Giải Tự Luận Theo Đề (Đầy đủ 90/90 câu)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Chọn 1 đề bên dưới để xem trọn bộ đề bài và lời giải từng bước kèm barem điểm <code>[x pts]</code>.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleAllPaperSolutions(true)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-official text-white hover:bg-official-dark">Mở tất cả lời giải</button>
+            <button onclick="toggleAllPaperSolutions(false)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Thu gọn tất cả</button>
+          </div>
+        </div>
+        <div id="paperButtons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="paperHeaderBanner"></div>
+      <div id="paperQuestionsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ================= TAB 4: KHUNG PHƯƠNG PHÁP & TỜ A4 ================= -->
+    <section id="tab-cheatsheet" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Mẫu khung phương pháp &amp; Tờ A4 mang vào phòng thi</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tóm tắt ngắn gọn khung trình bày chuẩn tự luận để không bị trừ điểm trong đề MA001IU.</p>
+      </div>
+      <div id="cheatsheetGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    Ứng dụng ôn thi Calculus 1 (MA001IU, ĐHQG-HCM) • 7 đề thi chính thức + 2 đề luyện tập (90/90 câu) • Hiển thị toán học chuẩn bằng KaTeX 0.16.11.
+  </footer>
+
+  <script>
+    // ================= 1. DỮ LIỆU 12 DẠNG BÀI =================
+    const TYPES = [
+      { id: 1, name: "Giới hạn & Quy tắc L'Hôpital", offCount: 7, pracCount: 2, sems: "Tất cả 7 đề chính thức + Paper A, B", sampleStatus: "Đủ mẫu (A1, A2b, B1)" },
+      { id: 2, name: "Tích phân suy rộng", offCount: 7, pracCount: 2, sems: "Tất cả 7 đề chính thức + Paper A, B", sampleStatus: "Loại 1 & 2 (A5, B5); thiếu so sánh" },
+      { id: 3, name: "Tối ưu hóa / Cực trị / Khảo sát / GTLN–GTNN", offCount: 7, pracCount: 2, sems: "Tất cả 7 đề chính thức + Paper A, B", sampleStatus: "Đủ mẫu (A8, B8)" },
+      { id: 4, name: "Diện tích & Thể tích tròn xoay", offCount: 6, pracCount: 2, sems: "Trừ HK3 21–22 + Paper A, B", sampleStatus: "Đủ mẫu (A6, B6, A7, B7)" },
+      { id: 5, name: "Đạo hàm tích phân — FTC1", offCount: 6, pracCount: 2, sems: "Trừ HK2 25–26 + Paper A, B", sampleStatus: "Đủ mẫu (A2a, B2)" },
+      { id: 6, name: "Kỹ thuật tính tích phân hữu hạn", offCount: 6, pracCount: 2, sems: "Trừ HK3 24–25 + Paper A, B", sampleStatus: "Đủ mẫu (A3, A4, B3, B4)" },
+      { id: 7, name: "Xấp xỉ tích phân — Trapezoidal & Simpson", offCount: 7, pracCount: 1, sems: "Tất cả 7 đề chính thức + Paper A", sampleStatus: "Có Trapezoidal (A9); thiếu Simpson" },
+      { id: 8, name: "Phương pháp Newton", offCount: 5, pracCount: 1, sems: "20–21, 21–22, 22–23, 24–25 (HK1, HK3) + B", sampleStatus: "Có 1 bước (B10b)" },
+      { id: 9, name: "Định lý MVT / Rolle", offCount: 5, pracCount: 0, sems: "20–21, 21–22, HK3 24–25, 25–26 (HK1, HK2)", sampleStatus: "Chưa có (đã giải bổ sung)" },
+      { id: 10, name: "Tốc độ liên quan — Related Rates", offCount: 4, pracCount: 0, sems: "20–21, 21–22, HK3 24–25, HK1 25–26", sampleStatus: "Chưa có (đã giải bổ sung)" },
+      { id: 11, name: "Độ dài cung — Arc Length", offCount: 2, pracCount: 1, sems: "HK3 21–22, HK1 25–26 + Paper B", sampleStatus: "Đủ mẫu (B9)" },
+      { id: 12, name: "Net Change / Chuyển động / Giá trị TB / Hàm chẵn lẻ", offCount: 2, pracCount: 2, sems: "20–21, 22–23 + Paper A, B", sampleStatus: "Có Net Change/Avg (A10, B10a); thiếu chẵn/lẻ" }
+    ];
+
+    // ================= 2. DỮ LIỆU ĐẦY ĐỦ 9 ĐỀ (90 CÂU) =================
+    const PAPERS = [
+      {
+        id: "paper-a",
+        short: "Paper A (Luyện tập)",
+        title: "Practice Final Examination — Paper A",
+        kind: "practice",
+        duration: "90 phút",
+        date: "Nguồn: Final-Practice-A",
+        note: "ĐỀ LUYỆN TẬP — KHÔNG PHẢI ĐỀ THI CHÍNH THỨC. Tất cả lời giải dưới đây là Lời giải gốc Answer Key.",
+        questions: [
+          {
+            num: "A1", types: [1],
+            prompt: "Evaluate $\\lim_{x\\to 0}\\frac{e^{3x}-1-3x}{x^2}$.",
+            steps: [
+              "Dạng vô định $\\frac{0}{0}$, áp dụng quy tắc L'Hôpital lần 1: $$\\lim_{x\\to 0}\\frac{e^{3x}-1-3x}{x^2}=\\lim_{x\\to 0}\\frac{3e^{3x}-3}{2x}$$ <span class='pts-badge'>[5 pts]</span>",
+              "Biểu thức vẫn có dạng $\\frac{0}{0}$, áp dụng L'Hôpital lần 2: $$=\\lim_{x\\to 0}\\frac{9e^{3x}}{2}=\\frac{9}{2}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$\\frac{9}{2}$"
+          },
+          {
+            num: "A2", types: [5, 1],
+            prompt: "Let $F(x)=\\int_0^{x^2}\\cos\\!\\left(t+\\frac{\\pi}{2}\\right)dt$.<br>(a) [5 pts] Find $F'(x)$. &nbsp; (b) [5 pts] Evaluate $\\lim_{x\\to 0}\\frac{F(x)}{x^4}$.",
+            steps: [
+              "<strong>(a)</strong> Theo FTC1 kết hợp Chain Rule với $u=x^2$: $$F'(x)=\\cos\\!\\left(x^2+\\frac{\\pi}{2}\\right)\\cdot 2x=-2x\\sin(x^2)$$ <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> Vì $F(0)=0$, giới hạn có dạng $\\frac{0}{0}$. Áp dụng L'Hôpital và kết quả (a): $$\\lim_{x\\to 0}\\frac{F(x)}{x^4}=\\lim_{x\\to 0}\\frac{-2x\\sin(x^2)}{4x^3}=-\\frac{1}{2}\\lim_{x\\to 0}\\frac{\\sin(x^2)}{x^2}=-\\frac{1}{2}$$ (dùng giới hạn chuẩn $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta}{\\theta}=1$ với $\\theta=x^2$) <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) $-2x\\sin(x^2)$; (b) $-\\frac{1}{2}$"
+          },
+          {
+            num: "A3", types: [6],
+            prompt: "Evaluate $\\int x^2 e^{-2x}\\,dx$.",
+            steps: [
+              "Tích phân từng phần với $u=x^2, dv=e^{-2x}dx \\Rightarrow du=2x\\,dx, v=-\\frac{1}{2}e^{-2x}$: $$\\int x^2 e^{-2x}\\,dx=-\\frac{x^2}{2}e^{-2x}+\\int xe^{-2x}\\,dx$$ <span class='pts-badge'>[4 pts]</span>",
+              "Từng phần lần 2 với $u=x, dv=e^{-2x}dx$: $$\\int xe^{-2x}\\,dx=-\\frac{x}{2}e^{-2x}+\\frac{1}{2}\\int e^{-2x}\\,dx=-\\frac{x}{2}e^{-2x}-\\frac{1}{4}e^{-2x}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Gộp kết quả: $$\\int x^2 e^{-2x}\\,dx=-e^{-2x}\\left(\\frac{x^2}{2}+\\frac{x}{2}+\\frac{1}{4}\\right)+C$$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$-e^{-2x}\\left(\\frac{x^2}{2}+\\frac{x}{2}+\\frac{1}{4}\\right)+C$"
+          },
+          {
+            num: "A4", types: [6],
+            prompt: "Evaluate $\\int\\frac{3x+11}{x^2-x-6}\\,dx$.",
+            steps: [
+              "Phân tích mẫu $x^2-x-6=(x-3)(x+2)$, viết phân thức tối giản: $$\\frac{3x+11}{(x-3)(x+2)}=\\frac{A}{x-3}+\\frac{B}{x+2} \\implies 3x+11=A(x+2)+B(x-3)$$ <span class='pts-badge'>[4 pts]</span>",
+              "Thế nghiệm mẫu: $x=3 \\Rightarrow 20=5A \\Rightarrow A=4$; $x=-2 \\Rightarrow 5=-5B \\Rightarrow B=-1$ <span class='pts-badge'>[3 pts]</span>",
+              "Lấy nguyên hàm: $$\\int\\frac{3x+11}{x^2-x-6}\\,dx=4\\ln|x-3|-\\ln|x+2|+C$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$4\\ln|x-3|-\\ln|x+2|+C$"
+          },
+          {
+            num: "A5", types: [2],
+            prompt: "Determine whether $\\int_2^\\infty\\frac{dx}{x(\\ln x)^2}$ converges, and evaluate it if it does.",
+            steps: [
+              "Tích phân suy rộng loại 1, viết dưới dạng giới hạn: $$\\int_2^\\infty\\frac{dx}{x(\\ln x)^2}=\\lim_{t\\to\\infty}\\int_2^t\\frac{dx}{x(\\ln x)^2}$$ <span class='pts-badge'>[2 pts]</span>",
+              "Đổi biến $u=\\ln x \\Rightarrow du=\\frac{dx}{x}$, cận từ $\\ln 2$ đến $\\ln t$: $$\\int_{\\ln 2}^{\\ln t}\\frac{du}{u^2}=\\left[-\\frac{1}{u}\\right]_{\\ln 2}^{\\ln t}=\\frac{1}{\\ln 2}-\\frac{1}{\\ln t}$$ <span class='pts-badge'>[5 pts]</span>",
+              "Khi $t\\to\\infty$, $\\ln t\\to\\infty$ nên $\\frac{1}{\\ln t}\\to 0$. Vậy tích phân hội tụ về $\\frac{1}{\\ln 2}$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "Hội tụ về $\\frac{1}{\\ln 2}$"
+          },
+          {
+            num: "A6", types: [4],
+            prompt: "Find the area of the region enclosed by the curves $y=x^2$ and $y=x+2$.",
+            steps: [
+              "Tìm giao điểm: $x^2=x+2 \\iff x^2-x-2=0 \\implies x=-1, x=2$ <span class='pts-badge'>[3 pts]</span>",
+              "Trên $(-1,2)$ đường thẳng nằm trên parabol (tại $x=0$: $2>0$): $$A=\\int_{-1}^2[(x+2)-x^2]\\,dx$$ <span class='pts-badge'>[3 pts]</span>",
+              "Tính tích phân: $$A=\\left[\\frac{x^2}{2}+2x-\\frac{x^3}{3}\\right]_{-1}^2=\\left(2+4-\\frac{8}{3}\\right)-\\left(\\frac{1}{2}-2+\\frac{1}{3}\\right)=\\frac{9}{2}$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$A=\\frac{9}{2}$"
+          },
+          {
+            num: "A7", types: [4],
+            prompt: "The region bounded by $y=x-x^2$ and $y=0$ is rotated about the $y$-axis. Use cylindrical shells to find the volume.",
+            steps: [
+              "Giao điểm với $y=0$: $x(1-x)=0 \\implies x=0, x=1$; trên $[0,1]$ có $x-x^2\\ge 0$ <span class='pts-badge'>[2 pts]</span>",
+              "Ống trụ tại $x$ có bán kính $x$, chiều cao $x-x^2$: $$V=2\\pi\\int_0^1 x(x-x^2)\\,dx=2\\pi\\int_0^1(x^2-x^3)\\,dx$$ <span class='pts-badge'>[5 pts]</span>",
+              "Tính tích phân: $$V=2\\pi\\left[\\frac{x^3}{3}-\\frac{x^4}{4}\\right]_0^1=2\\pi\\left(\\frac{1}{3}-\\frac{1}{4}\\right)=\\frac{\\pi}{6}$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$V=\\frac{\\pi}{6}$"
+          },
+          {
+            num: "A8", types: [3],
+            prompt: "A rectangular pen is built against a straight wall, using $60\\text{ m}$ of fencing for the three remaining sides. (a) [7 pts] Dimensions for largest area. (b) [3 pts] Justify absolute maximum.",
+            steps: [
+              "<strong>(a)</strong> Gọi $x$ là cạnh song song tường, $y$ là mỗi cạnh vuông góc tường: $x+2y=60, A=xy$ <span class='pts-badge'>[2 pts]</span>",
+              "Thế $x=60-2y$: $A(y)=(60-2y)y=60y-2y^2$ trên $[0,30]$ <span class='pts-badge'>[3 pts]</span>",
+              "$A'(y)=60-4y=0 \\implies y=15\\text{ m}, x=30\\text{ m} \\implies A_{\\max}=450\\text{ m}^2$ <span class='pts-badge'>[2 pts]</span>",
+              "<strong>(b)</strong> Theo Closed Interval Method trên $[0,30]$: $A(0)=0, A(15)=450, A(30)=0$ (hoặc $A''(y)=-4<0$ mọi nơi) nên đạt cực đại tuyệt đối <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$30\\text{ m} \\times 15\\text{ m}$, $A_{\\max}=450\\text{ m}^2$"
+          },
+          {
+            num: "A9", types: [7],
+            prompt: "Use the Trapezoidal Rule with $n=4$ to estimate $\\int_0^2\\frac{dx}{1+x^3}$ to six decimal places.",
+            steps: [
+              "$\\Delta x=\\frac{2-0}{4}=0.5$, các nút $0, 0.5, 1, 1.5, 2$. Giá trị hàm: $f(0)=1, f(0.5)=0.888889, f(1)=0.5, f(1.5)=0.228571, f(2)=0.111111$ <span class='pts-badge'>[4 pts]</span>",
+              "Công thức hình thang: $$T_4=\\frac{0.5}{2}\\big[f(0)+2f(0.5)+2f(1)+2f(1.5)+f(2)\\big]$$ <span class='pts-badge'>[3 pts]</span>",
+              "Thay số: $$T_4=0.25(1+1.777778+1+0.457143+0.111111)=1.086508$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$T_4 \\approx 1.086508$"
+          },
+          {
+            num: "A10", types: [12],
+            prompt: "Water flows into a reservoir at $r(t)=100+60e^{0.1t}\\text{ m}^3/\\text{h}$. (a) [6 pts] Volume during first 10 hours. (b) [4 pts] Average rate of inflow.",
+            steps: [
+              "<strong>(a)</strong> Theo Net Change Theorem: $$V=\\int_0^{10}(100+60e^{0.1t})\\,dt=[100t+600e^{0.1t}]_0^{10}$$ <span class='pts-badge'>[4 pts]</span> $$V=(1000+600e)-600=400+600e\\approx 2031.0\\text{ m}^3$$ <span class='pts-badge'>[2 pts]</span>",
+              "<strong>(b)</strong> Giá trị trung bình trên $[0,10]$: $$r_{\\text{avg}}=\\frac{1}{10}\\int_0^{10}r(t)\\,dt=40+60e\\approx 203.1\\text{ m}^3/\\text{h}$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "(a) $400+600e\\approx 2031.0\\text{ m}^3$; (b) $40+60e\\approx 203.1\\text{ m}^3/\\text{h}$"
+          }
+        ]
+      },
+      {
+        id: "paper-b",
+        short: "Paper B (Luyện tập)",
+        title: "Practice Final Examination — Paper B",
+        kind: "practice",
+        duration: "90 phút",
+        date: "Nguồn: Final-Practice-B",
+        note: "ĐỀ LUYỆN TẬP — KHÔNG PHẢI ĐỀ THI CHÍNH THỨC. Tất cả lời giải dưới đây là Lời giải gốc Answer Key.",
+        questions: [
+          {
+            num: "B1", types: [1],
+            prompt: "Evaluate $\\lim_{x\\to 0^+}x^2\\ln x$.",
+            steps: [
+              "Dạng $0\\cdot(-\\infty)$, đổi thành phân thức dạng $\\frac{-\\infty}{\\infty}$: $$x^2\\ln x=\\frac{\\ln x}{x^{-2}}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Áp dụng L'Hôpital: $$\\lim_{x\\to 0^+}\\frac{1/x}{-2x^{-3}}=\\lim_{x\\to 0^+}\\left(-\\frac{x^2}{2}\\right)=0$$ <span class='pts-badge'>[6 pts]</span>"
+            ],
+            answer: "$0$"
+          },
+          {
+            num: "B2", types: [5],
+            prompt: "Find $\\frac{d}{dx}\\int_x^4\\sqrt{1+t^3}\\,dt$.",
+            steps: [
+              "Đổi vị trí cận trên/dưới: $$\\int_x^4\\sqrt{1+t^3}\\,dt=-\\int_4^x\\sqrt{1+t^3}\\,dt$$ <span class='pts-badge'>[5 pts]</span>",
+              "Áp dụng FTC1: $$\\frac{d}{dx}\\int_x^4\\sqrt{1+t^3}\\,dt=-\\sqrt{1+x^3}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$-\\sqrt{1+x^3}$"
+          },
+          {
+            num: "B3", types: [6],
+            prompt: "Evaluate $\\int_0^{\\pi/2}x\\cos x\\,dx$.",
+            steps: [
+              "Từng phần với $u=x, dv=\\cos x\\,dx \\Rightarrow du=dx, v=\\sin x$: $$\\int_0^{\\pi/2}x\\cos x\\,dx=[x\\sin x]_0^{\\pi/2}-\\int_0^{\\pi/2}\\sin x\\,dx$$ <span class='pts-badge'>[5 pts]</span>",
+              "Cận biên: $\\frac{\\pi}{2}\\cdot 1-0=\\frac{\\pi}{2}$, và $\\int_0^{\\pi/2}\\sin x\\,dx=[-\\cos x]_0^{\\pi/2}=1$ <span class='pts-badge'>[3 pts]</span>",
+              "Kết luận: $\\frac{\\pi}{2}-1$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$\\frac{\\pi}{2}-1$"
+          },
+          {
+            num: "B4", types: [6],
+            prompt: "Evaluate $\\int_0^1\\frac{x}{(x^2+1)^3}\\,dx$.",
+            steps: [
+              "Đổi biến $u=x^2+1 \\Rightarrow du=2x\\,dx \\Rightarrow x\\,dx=\\frac{1}{2}du$, cận $u\\in[1,2]$: $$\\frac{1}{2}\\int_1^2\\frac{du}{u^3}$$ <span class='pts-badge'>[5 pts]</span>",
+              "Tính tích phân: $$\\frac{1}{2}\\left[-\\frac{1}{2u^2}\\right]_1^2=\\frac{1}{2}\\left(-\\frac{1}{8}+\\frac{1}{2}\\right)=\\frac{3}{16}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$\\frac{3}{16}$"
+          },
+          {
+            num: "B5", types: [2],
+            prompt: "Determine whether $\\int_0^1\\frac{dx}{x^{2/3}}$ converges, and evaluate it if it does.",
+            steps: [
+              "Hàm không bị chặn tại $x=0$ (suy rộng loại 2): $$\\int_0^1 x^{-2/3}\\,dx=\\lim_{t\\to 0^+}\\int_t^1 x^{-2/3}\\,dx$$ <span class='pts-badge'>[3 pts]</span>",
+              "Tính nguyên hàm: $$\\int_t^1 x^{-2/3}\\,dx=[3x^{1/3}]_t^1=3-3\\sqrt[3]{t}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Khi $t\\to 0^+$, biểu thức tiến về $3$. Vậy tích phân hội tụ về $3$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "Hội tụ về $3$"
+          },
+          {
+            num: "B6", types: [4],
+            prompt: "Find the area of the region enclosed by $x=y^2$ and $x=2-y^2$.",
+            steps: [
+              "Giao điểm: $y^2=2-y^2 \\implies y^2=1 \\implies y=\\pm 1$ <span class='pts-badge'>[3 pts]</span>",
+              "Trên $(-1,1)$ có $2-y^2>y^2$, lấy tích phân theo $y$: $$A=\\int_{-1}^1[(2-y^2)-y^2]\\,dy=\\int_{-1}^1(2-2y^2)\\,dy$$ <span class='pts-badge'>[4 pts]</span>",
+              "Hàm chẵn nên: $$A=2\\int_0^1(2-2y^2)\\,dy=2\\left[2y-\\frac{2y^3}{3}\\right]_0^1=\\frac{8}{3}$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$A=\\frac{8}{3}$"
+          },
+          {
+            num: "B7", types: [4],
+            prompt: "The region under $y=\\sqrt{x}$ for $0\\le x\\le 4$ is rotated about the $x$-axis. Find the volume.",
+            steps: [
+              "Mặt cắt vuông góc trục $x$ là hình tròn bán kính $R=\\sqrt{x}$ (Disc method): $$V=\\pi\\int_0^4(\\sqrt{x})^2\\,dx=\\pi\\int_0^4 x\\,dx$$ <span class='pts-badge'>[6 pts]</span>",
+              "Tính tích phân: $$V=\\pi\\left[\\frac{x^2}{2}\\right]_0^4=8\\pi$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$V=8\\pi$"
+          },
+          {
+            num: "B8", types: [3],
+            prompt: "Let $f(x)=x^3-3x^2+1$. (a) [5 pts] Increasing/decreasing intervals &amp; local extrema. (b) [5 pts] Concavity &amp; inflection points.",
+            steps: [
+              "<strong>(a)</strong> $f'(x)=3x^2-6x=3x(x-2)=0 \\implies x=0, 2$. Dấu $+,-,+$ trên $(-\\infty,0), (0,2), (2,\\infty)$ <span class='pts-badge'>[3 pts]</span>. Theo First Derivative Test: CĐ tại $x=0$ ($f(0)=1$), CT tại $x=2$ ($f(2)=-3$) <span class='pts-badge'>[2 pts]</span>",
+              "<strong>(b)</strong> $f''(x)=6x-6=0 \\implies x=1$ (đổi dấu qua $1$) <span class='pts-badge'>[3 pts]</span>. Lõm xuống trên $(-\\infty,1)$, lõm lên trên $(1,\\infty)$, điểm uốn $(1,-1)$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "CĐ $(0,1)$, CT $(2,-3)$, điểm uốn $(1,-1)$"
+          },
+          {
+            num: "B9", types: [11],
+            prompt: "Find the length of the curve $y=\\frac{2}{3}(x^2+1)^{3/2}$ from $x=0$ to $x=1$.",
+            steps: [
+              "Đạo hàm: $y'=2x\\sqrt{x^2+1}$ <span class='pts-badge'>[3 pts]</span>",
+              "Biểu thức dưới căn là bình phương đúng: $$1+(y')^2=1+4x^2(x^2+1)=4x^4+4x^2+1=(2x^2+1)^2$$ <span class='pts-badge'>[4 pts]</span>",
+              "Độ dài cung: $$L=\\int_0^1(2x^2+1)\\,dx=\\left[\\frac{2x^3}{3}+x\\right]_0^1=\\frac{5}{3}$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$L=\\frac{5}{3}$"
+          },
+          {
+            num: "B10", types: [12, 8],
+            prompt: "Insects grow at $r(t)=200+50t$/week, $P(0)=1000$. (a) [5 pts] Population after 4 weeks. (b) [5 pts] One Newton step from $t_0=6$ for $P(t)=3000$.",
+            steps: [
+              "<strong>(a)</strong> Theo Net Change Theorem: $$\\int_0^4(200+50t)\\,dt=[200t+25t^2]_0^4=1200 \\implies P(4)=1000+1200=2200$$ con <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> $P(t)=1000+200t+25t^2=3000 \\implies g(t)=25t^2+200t-2000=0, g'(t)=50t+200$. Tại $t_0=6$: $g(6)=100, g'(6)=500$ <span class='pts-badge'>[3 pts]</span>. Một bước Newton: $$t_1=6-\\frac{100}{500}=5.8\\text{ tuần}$$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "(a) $2200$ con; (b) $t_1=5.8$ tuần"
+          }
+        ]
+      },
+      {
+        id: "off-2021-hk1",
+        short: "HK1 2020–21",
+        title: "Final Examination — Semester 1, 2020–21",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 05/02/2021",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [3, 9],
+            prompt: "Consider $f(x)=x^4+4x+c$. (a) Local extrema. (b) Show $f(x)=0$ has at most two real roots for any $c\\in\\mathbb{R}$.",
+            steps: [
+              "<strong>(a)</strong> $f'(x)=4x^3+4=0 \\implies x=-1$. Dấu $f'$ là $-$ trên $(-\\infty,-1)$ và $+$ trên $(-1,\\infty)$ (hoặc $f''(-1)=12>0$) $\\Rightarrow$ cực tiểu địa phương tại $x=-1$ với $f(-1)=c-3$, không có cực đại <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> Phản chứng bằng Định lý Rolle: giả sử $f(x)=0$ có $\\ge 3$ nghiệm thực $x_1<x_2<x_3$. Do $f$ là đa thức (liên tục &amp; khả vi trên $\\mathbb{R}$), tồn tại $c_1\\in(x_1,x_2)$ và $c_2\\in(x_2,x_3)$ phân biệt sao cho $f'(c_1)=f'(c_2)=0$. Mâu thuẫn vì $f'(x)=4x^3+4=0$ chỉ có duy nhất 1 nghiệm thực $x=-1$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) CT tại $x=-1$ ($c-3$); (b) ĐPCM"
+          },
+          {
+            num: "Q2", types: [1, 8],
+            prompt: "(a) $\\lim_{x\\to 1}\\frac{\\ln x}{\\sin(\\pi x)}$. (b) Newton's method for $\\sqrt{2}$ ($x^2=2$) to 6 decimal places, $x_1=1$.",
+            steps: [
+              "<strong>(a)</strong> Dạng $\\frac{0}{0}$, áp dụng L'Hôpital: $$\\lim_{x\\to 1}\\frac{\\ln x}{\\sin(\\pi x)}=\\lim_{x\\to 1}\\frac{1/x}{\\pi\\cos(\\pi x)}=\\frac{1}{-\\pi}=-\\frac{1}{\\pi}$$ <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> $f(x)=x^2-2, f'(x)=2x \\Rightarrow x_{n+1}=\\frac{x_n+2/x_n}{2}$. Lặp từ $x_1=1$: $x_2=1.5, x_3=1.4166667, x_4=1.4142157, x_5=1.4142136$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) $-\\frac{1}{\\pi}$; (b) $1.414214$"
+          },
+          {
+            num: "Q3", types: [12, 5],
+            prompt: "(a) $f$ is even, $\\int_{-2}^3 f(x)\\,dx=4$, $\\int_0^2 f(x)\\,dx=3$. Find $\\int_2^3 f(x)\\,dx$. (b) $F(x)=\\int_x^{x^2}f(t)\\,dt, F'(1)=3$. Find $f(1)$.",
+            steps: [
+              "<strong>(a)</strong> Vì $f$ là hàm chẵn nên $\\int_{-2}^0 f(x)\\,dx=\\int_0^2 f(x)\\,dx=3$. Tách cận: $$\\int_2^3 f(x)\\,dx=\\int_{-2}^3 f(x)\\,dx-\\int_{-2}^0 f(x)\\,dx-\\int_0^2 f(x)\\,dx=4-3-3=-2$$ <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> Theo FTC1 + Chain Rule: $F'(x)=2xf(x^2)-f(x)$. Thay $x=1$: $F'(1)=2f(1)-f(1)=f(1)=3$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) $-2$; (b) $f(1)=3$"
+          },
+          {
+            num: "Q4", types: [6],
+            prompt: "(a) $\\int_0^1 2x\\cos(x^2-1)\\,dx$. (b) $\\int 2(x+x^3)\\cos(x^2-1)\\,dx$.",
+            steps: [
+              "<strong>(a)</strong> Đổi biến $u=x^2-1, du=2x\\,dx$, cận $-1\\to 0$: $$\\int_{-1}^0\\cos u\\,du=[\\sin u]_{-1}^0=0-(-\\sin 1)=\\sin 1$$ <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> Đặt $u=x^2-1 \\Rightarrow x^2+1=u+2, 2x\\,dx=du$: $\\int(u+2)\\cos u\\,du$. Từng phần ($w=u+2, dv=\\cos u\\,du$): $$(u+2)\\sin u+\\cos u+C=(x^2+1)\\sin(x^2-1)+\\cos(x^2-1)+C$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) $\\sin 1$; (b) $(x^2+1)\\sin(x^2-1)+\\cos(x^2-1)+C$"
+          },
+          {
+            num: "Q5", types: [6],
+            prompt: "Evaluate $\\int\\frac{10}{(x-1)(x^2+4x+5)}\\,dx$.",
+            steps: [
+              "Phân tích phân thức hữu tỉ: $$\\frac{10}{(x-1)(x^2+4x+5)}=\\frac{1}{x-1}-\\frac{x+5}{x^2+4x+5}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Hoàn thành bình phương mẫu $x^2+4x+5=(x+2)^2+1$ và tách tử $x+5=(x+2)+3$: $$=\\frac{1}{x-1}-\\frac{x+2}{(x+2)^2+1}-\\frac{3}{(x+2)^2+1}$$ <span class='pts-badge'>[3 pts]</span>",
+              "Lấy nguyên hàm: $$\\ln|x-1|-\\frac{1}{2}\\ln(x^2+4x+5)-3\\arctan(x+2)+C$$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$\\ln|x-1|-\\frac{1}{2}\\ln(x^2+4x+5)-3\\arctan(x+2)+C$"
+          },
+          {
+            num: "Q6", types: [2],
+            prompt: "Evaluate or show divergence: $\\int_1^\\infty\\frac{1}{(1-2x)^4}\\,dx$.",
+            steps: [
+              "Tích phân suy rộng loại 1: $$\\lim_{t\\to\\infty}\\int_1^t(1-2x)^{-4}\\,dx$$ <span class='pts-badge'>[3 pts]</span>",
+              "Đổi biến $u=1-2x, dx=-\\frac{1}{2}du$: $$\\lim_{t\\to\\infty}\\left[\\frac{1}{6(1-2x)^3}\\right]_1^t=\\lim_{t\\to\\infty}\\left(\\frac{1}{6(1-2t)^3}+\\frac{1}{6}\\right)$$ <span class='pts-badge'>[4 pts]</span>",
+              "Khi $t\\to\\infty$, phân thức đầu tiến về $0$, do đó tích phân hội tụ về $\\frac{1}{6}$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "Hội tụ về $\\frac{1}{6}$"
+          },
+          {
+            num: "Q7", types: [3],
+            prompt: "Vaccine price $p=50-\\frac{q}{200}$, revenue $R=pq$. Find daily production level $q$ maximizing revenue.",
+            steps: [
+              "Hàm doanh thu: $R(q)=50q-\\frac{q^2}{200}$ với $0\\le q\\le 10000$ <span class='pts-badge'>[3 pts]</span>",
+              "Đạo hàm: $R'(q)=50-\\frac{q}{100}=0 \\implies q=5000$ batches <span class='pts-badge'>[4 pts]</span>",
+              "Kiểm chứng: $R''(q)=-\\frac{1}{100}<0$ (và $R(0)=R(10000)=0, R(5000)=125000$) $\\Rightarrow$ đạt cực đại tuyệt đối tại $q=5000$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$q=5000$ batches ($R_{\\max}=\\$125{,}000$)"
+          },
+          {
+            num: "Q8", types: [7],
+            prompt: "Cyclist speed (km/hr) every 5 min from 0 to 50 min: $0,12,18,20,21,18,19,17,12,8,0$. Use Simpson's Rule to estimate total distance.",
+            steps: [
+              "Đổi đơn vị: $n=10$ (chẵn), $\\Delta t=5\\text{ phút}=\\frac{1}{12}\\text{ giờ}$ <span class='pts-badge'>[3 pts]</span>",
+              "Áp dụng quy tắc Simpson: $$S_{10}=\\frac{1/12}{3}\\big[0+4(12)+2(18)+4(20)+2(21)+4(18)+2(19)+4(17)+2(12)+4(8)+0\\big]=\\frac{440}{36}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Rút gọn: $S_{10}=\\frac{110}{9}\\approx 12.22\\text{ km}$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$\\frac{110}{9}\\approx 12.22\\text{ km}$"
+          },
+          {
+            num: "Q9", types: [4],
+            prompt: "Region $R$ enclosed by $y=1/x, y=x, x=2$. (a) Area of $R$. (b) Volume revolving $R$ about $x$-axis.",
+            steps: [
+              "Giao điểm $x=1/x$ ($x>0$) $\\Rightarrow x=1$ <span class='pts-badge'>[2 pts]</span>",
+              "<strong>(a)</strong> Diện tích: $$A=\\int_1^2\\left(x-\\frac{1}{x}\\right)dx=\\left[\\frac{x^2}{2}-\\ln x\\right]_1^2=\\frac{3}{2}-\\ln 2\\approx 0.8069$$ <span class='pts-badge'>[4 pts]</span>",
+              "<strong>(b)</strong> Phương pháp Washer quanh $Ox$: $$V=\\pi\\int_1^2\\left(x^2-\\frac{1}{x^2}\\right)dx=\\pi\\left[\\frac{x^3}{3}+\\frac{1}{x}\\right]_1^2=\\frac{11\\pi}{6}$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "(a) $\\frac{3}{2}-\\ln 2$; (b) $\\frac{11\\pi}{6}$"
+          },
+          {
+            num: "Q10", types: [10],
+            prompt: "Balloon $A$: $\\frac{dr_A}{dt}=0.1\\text{ cm/s}$. Total volume $V_A+V_B$ constant. Initially $r_A=10, r_B=9$. Find $\\frac{dr_B}{dt}$ when $r_A=12$.",
+            steps: [
+              "Bảo toàn tổng thể tích: $\\frac{4}{3}\\pi(r_A^3+r_B^3)=C \\Rightarrow r_A^3+r_B^3=10^3+9^3=1729$ <span class='pts-badge'>[3 pts]</span>",
+              "Khi $r_A=12 \\Rightarrow r_B^3=1729-1728=1 \\Rightarrow r_B=1\\text{ cm}$ <span class='pts-badge'>[3 pts]</span>",
+              "Đạo hàm theo $t$: $$3r_A^2\\frac{dr_A}{dt}+3r_B^2\\frac{dr_B}{dt}=0 \\implies \\frac{dr_B}{dt}=-\\frac{12^2}{1^2}(0.1)=-14.4\\text{ cm/s}$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$-14.4\\text{ cm/s}$ (bán kính $B$ đang giảm)"
+          }
+        ]
+      },
+      {
+        id: "off-2022-hk3",
+        short: "HK3 2021–22",
+        title: "Final Examination — Semester 3, 2021–22",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 23/08/2022",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [10],
+            prompt: "Air pumped into $A$ at $2\\text{ cm}^3/\\text{s}$. $r_B=r_A+2$. Find $\\frac{dV_B}{dt}$ when $r_B=4\\text{ cm}$.",
+            steps: [
+              "Khi $r_B=4\\text{ cm} \\Rightarrow r_A=2\\text{ cm}$ <span class='pts-badge'>[2 pts]</span>",
+              "Từ $V_A=\\frac{4}{3}\\pi r_A^3 \\Rightarrow \\frac{dV_A}{dt}=4\\pi r_A^2\\frac{dr_A}{dt} \\Rightarrow 2=4\\pi(2)^2\\frac{dr_A}{dt} \\Rightarrow \\frac{dr_A}{dt}=\\frac{1}{8\\pi}\\text{ cm/s}$ <span class='pts-badge'>[4 pts]</span>",
+              "Vì $r_B=r_A+2 \\Rightarrow \\frac{dr_B}{dt}=\\frac{dr_A}{dt}$, nên $$\\frac{dV_B}{dt}=4\\pi(4)^2\\cdot\\frac{1}{8\\pi}=8\\text{ cm}^3/\\text{s}$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$8\\text{ cm}^3/\\text{s}$"
+          },
+          {
+            num: "Q2", types: [3],
+            prompt: "Find absolute max and min of $f(x)=(x^2+2x-1)e^{-2x}$ on $[-4,2]$.",
+            steps: [
+              "$f'(x)=\\big[(2x+2)-2(x^2+2x-1)\\big]e^{-2x}=-2(x+2)(x-1)e^{-2x}=0 \\implies x=-2, 1$ <span class='pts-badge'>[4 pts]</span>",
+              "Closed Interval Method: $f(-4)=7e^8, f(-2)=-e^4, f(1)=2e^{-2}, f(2)=7e^{-4}$ <span class='pts-badge'>[4 pts]</span>",
+              "So sánh: GTLN $=7e^8$ tại $x=-4$, GTNN $=-e^4$ tại $x=-2$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "Max $7e^8$ ($x=-4$); Min $-e^4$ ($x=-2$)"
+          },
+          {
+            num: "Q3", types: [1],
+            prompt: "Find $\\lim_{x\\to 0^+}x^{\\sqrt{x}}$.",
+            steps: [
+              "Dạng $0^0$, lấy logarit: $\\ln y=\\sqrt{x}\\ln x=\\frac{\\ln x}{x^{-1/2}}$ (dạng $\\frac{-\\infty}{\\infty}$) <span class='pts-badge'>[4 pts]</span>",
+              "Áp dụng L'Hôpital: $$\\lim_{x\\to 0^+}\\frac{1/x}{-\\frac{1}{2}x^{-3/2}}=\\lim_{x\\to 0^+}(-2\\sqrt{x})=0$$ <span class='pts-badge'>[4 pts]</span>",
+              "Suy ra $\\lim_{x\\to 0^+}y=e^0=1$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$1$"
+          },
+          {
+            num: "Q4", types: [8],
+            prompt: "Using Newton's method starting with $x_1=0$, find the root of $x^4-x^2=1$ to 6 decimal places.",
+            steps: [
+              "Đặt $f(x)=x^4-x^2-1=0 \\Rightarrow f'(x)=4x^3-2x$. <strong>Lưu ý quan trọng:</strong> tại $x_1=0$ có $f'(0)=0$, do đó <strong>phương pháp Newton thất bại (chia cho 0)</strong> nếu bắt đầu từ $x_1=0$ <span class='pts-badge'>[5 pts]</span>",
+              "Chọn khởi tạo hợp lệ $x_1=1$: $x_2=1.5, x_3\\approx 1.327381, x_4\\approx 1.276101, x_5\\approx 1.272044, x_6\\approx 1.272020$. Nghiệm dương: $1.272020$ ($=\\sqrt{\\frac{1+\\sqrt{5}}{2}}$), nghiệm âm đối xứng $-1.272020$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "Thất bại tại $x_1=0$; nếu $x_1=1$: $\\pm 1.272020$"
+          },
+          {
+            num: "Q5", types: [9],
+            prompt: "$f$ differentiable with $f(0)=1, f(1)=2, f(2)=3$. Using $g(x)=f(x+1)-f(x)$, show $\\exists c\\in(0,1)$ such that $f'(c+1)=f'(c)$.",
+            steps: [
+              "$g(x)=f(x+1)-f(x)$ liên tục trên $[0,1]$ và khả vi trên $(0,1)$ do $f$ khả vi <span class='pts-badge'>[3 pts]</span>",
+              "Tính hai đầu mút: $g(0)=f(1)-f(0)=1$, $g(1)=f(2)-f(1)=1 \\Rightarrow g(0)=g(1)$ <span class='pts-badge'>[4 pts]</span>",
+              "Theo Định lý Rolle, $\\exists c\\in(0,1)$ sao cho $g'(c)=0 \\iff f'(c+1)-f'(c)=0 \\iff f'(c+1)=f'(c)$ <span class='pts-badge'>[3 pts]</span> <em>(lưu ý đề gốc in nhầm dấu $-$ thay cho dấu $=$)</em>"
+            ],
+            answer: "ĐPCM theo Định lý Rolle"
+          },
+          {
+            num: "Q6", types: [5],
+            prompt: "Find the derivative of $H(x)=\\int_1^{2x+1}\\frac{t}{t^4+1}\\,dt$.",
+            steps: [
+              "Áp dụng FTC1 kết hợp Chain Rule với $u(x)=2x+1, u'(x)=2$ <span class='pts-badge'>[5 pts]</span>",
+              "$$H'(x)=\\frac{2x+1}{(2x+1)^4+1}\\cdot 2=\\frac{2(2x+1)}{(2x+1)^4+1}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$\\frac{2(2x+1)}{(2x+1)^4+1}$"
+          },
+          {
+            num: "Q7", types: [6],
+            prompt: "Evaluate $\\int_0^1(2x+1)e^{-x}\\,dx$.",
+            steps: [
+              "Từng phần với $u=2x+1, dv=e^{-x}dx \\Rightarrow du=2dx, v=-e^{-x}$: $$\\big[-(2x+1)e^{-x}\\big]_0^1+2\\int_0^1 e^{-x}\\,dx$$ <span class='pts-badge'>[5 pts]</span>",
+              "Thay cận: $(-3e^{-1}+1)+2(-e^{-1}+1)=3-\\frac{5}{e}$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$3-\\frac{5}{e}$"
+          },
+          {
+            num: "Q8", types: [2],
+            prompt: "Determine whether $\\int_2^\\infty\\frac{2x^3+x}{x^4+x^2-2}\\,dx$ is convergent or divergent.",
+            steps: [
+              "Tích phân suy rộng loại 1. Đổi biến $u=x^4+x^2-2 \\Rightarrow \\frac{1}{2}du=(2x^3+x)\\,dx$, $u(2)=18$ <span class='pts-badge'>[4 pts]</span>",
+              "$$\\lim_{t\\to\\infty}\\frac{1}{2}\\big[\\ln(x^4+x^2-2)\\big]_2^t=\\lim_{t\\to\\infty}\\frac{1}{2}\\ln\\frac{t^4+t^2-2}{18}=+\\infty$$ <span class='pts-badge'>[4 pts]</span>",
+              "Vậy tích phân <strong>phân kỳ</strong> (kiểm chứng nhanh bằng Limit Comparison với $\\frac{2}{x}$) <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "Phân kỳ"
+          },
+          {
+            num: "Q9", types: [7],
+            prompt: "Table of temperature $T(t)$ on $[0,5]$: $95,94.3,93.5,92.8,92.1,91.3,90.6,89.9,89.2,88.5,87.9$. Approximate average temperature by Trapezoidal Rule.",
+            steps: [
+              "$n=10, \\Delta t=0.5$. Tổng 9 nút giữa: $822.2$ <span class='pts-badge'>[3 pts]</span>",
+              "$T_{10}=\\frac{0.5}{2}[95+2(822.2)+87.9]=0.25\\times 1827.3=456.825$ <span class='pts-badge'>[4 pts]</span>",
+              "Nhiệt độ trung bình: $T_{\\text{avg}}=\\frac{456.825}{5}=91.365^\\circ\\text{C}$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$91.365^\\circ\\text{C}$"
+          },
+          {
+            num: "Q10", types: [11],
+            prompt: "Find the arc length of $y=2(x-1)^{3/2}$ between $x=1$ and $x=3$.",
+            steps: [
+              "$y'=3\\sqrt{x-1}$ <span class='pts-badge'>[3 pts]</span>",
+              "$1+(y')^2=1+9(x-1)=9x-8 \\Rightarrow L=\\int_1^3\\sqrt{9x-8}\\,dx$ <span class='pts-badge'>[3 pts]</span>",
+              "Đổi biến $u=9x-8$: $$L=\\frac{1}{9}\\left[\\frac{2}{3}u^{3/2}\\right]_1^{19}=\\frac{2}{27}(19\\sqrt{19}-1)\\approx 6.0607$$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$\\frac{2}{27}(19\\sqrt{19}-1)\\approx 6.0607$"
+          }
+        ]
+      },
+      {
+        id: "off-2023-hk3",
+        short: "HK3 2022–23",
+        title: "Final Examination — Semester 3, 2022–23",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 07/08/2023",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [1],
+            prompt: "Evaluate $\\lim_{x\\to 8}\\frac{\\sqrt[3]{x}-2}{\\ln(x-7)}$.",
+            steps: ["Dạng $\\frac{0}{0}$, áp dụng L'Hôpital: $$\\lim_{x\\to 8}\\frac{\\frac{1}{3}x^{-2/3}}{1/(x-7)}=\\frac{1}{3}\\cdot 8^{-2/3}=\\frac{1}{12}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\frac{1}{12}$"
+          },
+          {
+            num: "Q2", types: [3],
+            prompt: "Find the point on $y=\\frac{1}{2x}$ (first quadrant) closest to $(0,0)$.",
+            steps: [
+              "Tối thiểu hóa bình phương khoảng cách: $D(x)=x^2+\\frac{1}{4x^2}$ ($x>0$) <span class='pts-badge'>[3 pts]</span>",
+              "$D'(x)=2x-\\frac{1}{2x^3}=0 \\implies x^4=\\frac{1}{4} \\implies x=\\frac{1}{\\sqrt{2}}$ <span class='pts-badge'>[4 pts]</span>",
+              "$D''(x)=2+\\frac{3}{2x^4}>0 \\Rightarrow$ điểm gần nhất là $\\left(\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{2}}{2}\\right)$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$\\left(\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{2}}{2}\\right)$"
+          },
+          {
+            num: "Q3", types: [12],
+            prompt: "A particle has velocity $v(t)=3t+2$ and $s(0)=0$. Find $s(2)$.",
+            steps: ["Theo Net Change Theorem: $$s(2)=s(0)+\\int_0^2(3t+2)\\,dt=\\left[\\frac{3t^2}{2}+2t\\right]_0^2=6+4=10$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$s(2)=10$"
+          },
+          {
+            num: "Q4", types: [5],
+            prompt: "Let $F(x)=\\int_1^{\\pi x^2}\\sqrt{t+\\sin t}\\,dt$. Find $F'(1)$.",
+            steps: [
+              "Theo FTC1 + Chain Rule: $F'(x)=2\\pi x\\sqrt{\\pi x^2+\\sin(\\pi x^2)}$ <span class='pts-badge'>[6 pts]</span>",
+              "Thay $x=1$: $F'(1)=2\\pi\\sqrt{\\pi+\\sin\\pi}=2\\pi\\sqrt{\\pi}=2\\pi^{3/2}$ <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$2\\pi^{3/2}$"
+          },
+          {
+            num: "Q5", types: [6],
+            prompt: "Evaluate $\\int_0^1 x^2 e^{-x}\\,dx$.",
+            steps: ["Từng phần 2 lần: $$\\big[-x^2e^{-x}\\big]_0^1+2\\int_0^1 xe^{-x}\\,dx=-e^{-1}+2(1-2e^{-1})=2-\\frac{5}{e}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$2-\\frac{5}{e}$"
+          },
+          {
+            num: "Q6", types: [6],
+            prompt: "Evaluate $\\int_0^1\\frac{x-1}{x^2+4x+3}\\,dx$.",
+            steps: [
+              "Phân tích hữu tỉ: $\\frac{x-1}{(x+1)(x+3)}=\\frac{-1}{x+1}+\\frac{2}{x+3}$ <span class='pts-badge'>[5 pts]</span>",
+              "$$\\big[-\\ln|x+1|+2\\ln|x+3|\\big]_0^1=(-\\ln 2+2\\ln 4)-(2\\ln 3)=3\\ln 2-2\\ln 3=\\ln\\frac{8}{9}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$\\ln\\left(\\frac{8}{9}\\right)$"
+          },
+          {
+            num: "Q7", types: [2],
+            prompt: "Determine whether $\\int_1^\\infty\\frac{2x}{\\sqrt{1+x^2}}\\,dx$ converges or diverges.",
+            steps: ["Loại 1: $$\\lim_{t\\to\\infty}\\left[2\\sqrt{1+x^2}\\right]_1^t=\\lim_{t\\to\\infty}\\left(2\\sqrt{1+t^2}-2\\sqrt{2}\\right)=+\\infty$$ Vậy tích phân <strong>phân kỳ</strong> <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Phân kỳ"
+          },
+          {
+            num: "Q8", types: [7],
+            prompt: "Use Trapezoidal Rule with $n=6$ to approximate $\\int_0^2\\frac{1}{16+x^2}\\,dx$.",
+            steps: [
+              "$\\Delta x=\\frac{2}{6}=\\frac{1}{3}$, nút $0,\\frac{1}{3},\\frac{2}{3},1,\\frac{4}{3},\\frac{5}{3},2$ <span class='pts-badge'>[3 pts]</span>",
+              "$f=[0.062500,0.062069,0.060811,0.058824,0.056250,0.053254,0.050000]$ <span class='pts-badge'>[4 pts]</span>",
+              "$T_6=\\frac{1/3}{2}[0.062500+2(0.291208)+0.050000]=0.115819$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$T_6\\approx 0.115819$"
+          },
+          {
+            num: "Q9", types: [4],
+            prompt: "Find the area enclosed by $y=6x-x^2$ and $y=x$.",
+            steps: [
+              "Giao điểm: $6x-x^2=x \\implies x=0, 5$ <span class='pts-badge'>[3 pts]</span>",
+              "$$A=\\int_0^5(5x-x^2)\\,dx=\\left[\\frac{5x^2}{2}-\\frac{x^3}{3}\\right]_0^5=\\frac{125}{6}$$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$A=\\frac{125}{6}$"
+          },
+          {
+            num: "Q10", types: [8],
+            prompt: "Use Newton's method for the positive root of $2-x^2=\\sin x$ to 6 decimal places.",
+            steps: [
+              "Đặt $f(x)=x^2+\\sin x-2=0, f'(x)=2x+\\cos x$ (radian) <span class='pts-badge'>[3 pts]</span>",
+              "Chọn $x_0=1 \\Rightarrow x_1\\approx 1.0624056, x_2\\approx 1.0615499, x_3\\approx 1.0615498$ <span class='pts-badge'>[5 pts]</span>",
+              "Làm tròn 6 chữ số thập phân: $1.061550$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$1.061550$"
+          }
+        ]
+      },
+      {
+        id: "off-2025-hk1",
+        short: "HK1 2024–25",
+        title: "Final Examination — Semester 1, 2024–25",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 15/01/2025",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [1],
+            prompt: "Find $\\lim_{x\\to\\infty}x\\ln\\left(1+\\frac{2}{x}\\right)$.",
+            steps: [
+              "Dạng $\\infty\\cdot 0$, đổi về dạng $\\frac{0}{0}$: $\\lim_{x\\to\\infty}\\frac{\\ln(1+2/x)}{1/x}$ <span class='pts-badge'>[4 pts]</span>",
+              "Áp dụng L'Hôpital: $$\\lim_{x\\to\\infty}\\frac{\\frac{-2/x^2}{1+2/x}}{-1/x^2}=\\lim_{x\\to\\infty}\\frac{2}{1+2/x}=2$$ <span class='pts-badge'>[6 pts]</span>"
+            ],
+            answer: "$2$"
+          },
+          {
+            num: "Q2", types: [3],
+            prompt: "Cardboard $12\\text{ cm}\\times 20\\text{ cm}$, cut equal squares of side $x$ from corners to fold into box. Find dimensions for largest volume.",
+            steps: [
+              "$V(x)=x(12-2x)(20-2x)=4x^3-64x^2+240x$ trên $[0,6]$ <span class='pts-badge'>[3 pts]</span>",
+              "$V'(x)=4(3x^2-32x+60)=0 \\implies x=\\frac{16-2\\sqrt{19}}{3}\\approx 2.4274\\text{ cm}$ (loại $8.2393$) <span class='pts-badge'>[4 pts]</span>",
+              "Closed Interval Method ($V(0)=V(6)=0, V(2.4274)\\approx 262.68\\text{ cm}^3$): $l\\approx 15.145, w\\approx 7.145, h\\approx 2.427\\text{ cm}$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$15.145\\times 7.145\\times 2.427\\text{ cm}$"
+          },
+          {
+            num: "Q3", types: [8],
+            prompt: "Use Newton's method for $\\frac{x^3}{3}+\\frac{x^2}{2}+3=0$, $x_0=-3$, to 7 decimal places.",
+            steps: [
+              "$f'(x)=x^2+x$, công thức $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$ <span class='pts-badge'>[3 pts]</span>",
+              "$x_1=-2.75, x_2\\approx -2.71861472, x_3\\approx -2.71814258, x_4\\approx -2.71814246$ <span class='pts-badge'>[5 pts]</span>",
+              "Làm tròn 7 chữ số thập phân: $-2.7181425$ <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$-2.7181425$"
+          },
+          {
+            num: "Q4", types: [5],
+            prompt: "Let $F(x)=\\int_x^{x^2}f(t)\\,dt$. Assume $F'(1)=3$. Find $f(1)$.",
+            steps: ["Theo FTC1 + Chain Rule: $F'(x)=2xf(x^2)-f(x)$. Thay $x=1$: $F'(1)=2f(1)-f(1)=f(1)=3$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$f(1)=3$"
+          },
+          {
+            num: "Q5", types: [1, 5],
+            prompt: "Use L'Hôpital's rule to find $\\lim_{x\\to 0}\\frac{\\int_0^{3x^2}\\ln(t^2+2)\\,dt}{x^2}$.",
+            steps: ["Dạng $\\frac{0}{0}$, áp dụng L'Hôpital + FTC1: $$\\lim_{x\\to 0}\\frac{6x\\ln(9x^4+2)}{2x}=\\lim_{x\\to 0}3\\ln(9x^4+2)=3\\ln 2$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$3\\ln 2$"
+          },
+          {
+            num: "Q6", types: [6],
+            prompt: "Evaluate $\\int_0^1\\frac{x^2}{(x^3+1)^4}\\,dx$.",
+            steps: ["Đổi biến $u=x^3+1, x^2dx=\\frac{1}{3}du$, cận $1\\to 2$: $$\\frac{1}{3}\\left[-\\frac{1}{3u^3}\\right]_1^2=\\frac{1}{3}\\left(-\\frac{1}{24}+\\frac{1}{3}\\right)=\\frac{7}{72}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\frac{7}{72}$"
+          },
+          {
+            num: "Q7", types: [2],
+            prompt: "Evaluate the improper integral $\\int_0^\\infty x^2 e^{-2x}\\,dx$.",
+            steps: ["Loại 1 + từng phần 2 lần (giống mẫu A3): $$\\lim_{t\\to\\infty}\\left[-e^{-2x}\\left(\\frac{x^2}{2}+\\frac{x}{2}+\\frac{1}{4}\\right)\\right]_0^t=\\lim_{t\\to\\infty}\\left(\\frac{1}{4}-e^{-2t}\\left(\\frac{t^2}{2}+\\frac{t}{2}+\\frac{1}{4}\\right)\\right)=\\frac{1}{4}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Hội tụ về $\\frac{1}{4}$"
+          },
+          {
+            num: "Q8", types: [4],
+            prompt: "Volume of solid revolving $y=\\frac{5}{x}$ about $x$-axis for $x=3$ to $x=\\infty$.",
+            steps: ["<em>Lưu ý bản scan OCR chữ $\\infty$ thành $m$:</em> với cận $\\infty$: $$V=\\pi\\lim_{t\\to\\infty}\\int_3^t\\frac{25}{x^2}\\,dx=25\\pi\\lim_{t\\to\\infty}\\left(\\frac{1}{3}-\\frac{1}{t}\\right)=\\frac{25\\pi}{3}$$ (nếu giữ tham số $m>3$: $V=25\\pi\\left(\\frac{1}{3}-\\frac{1}{m}\\right)$) <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\frac{25\\pi}{3}$"
+          },
+          {
+            num: "Q9", types: [4],
+            prompt: "Region $R$ in first quadrant bounded by $y=x^3$ and $y=2x-x^2$. Find area of $R$ and volume rotating $R$ about $y$-axis.",
+            steps: [
+              "Giao điểm: $x=0, 1$; trên $[0,1]$ có $2x-x^2\\ge x^3$ <span class='pts-badge'>[2 pts]</span>",
+              "Diện tích: $$A=\\int_0^1(2x-x^2-x^3)\\,dx=\\frac{5}{12}$$ <span class='pts-badge'>[4 pts]</span>",
+              "Thể tích quay quanh $Oy$ (Shells): $$V=2\\pi\\int_0^1 x(2x-x^2-x^3)\\,dx=2\\pi\\left[\\frac{2x^3}{3}-\\frac{x^4}{4}-\\frac{x^5}{5}\\right]_0^1=\\frac{13\\pi}{30}$$ <em>(lưu ý: nếu quay quanh $Ox$ mới ra $\\frac{41\\pi}{105}$)</em> <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "$A=\\frac{5}{12}, V_y=\\frac{13\\pi}{30}$"
+          },
+          {
+            num: "Q10", types: [7],
+            prompt: "Approximate area under graph $y=f(x)$ on $[0,10]$ using Trapezoidal Rule with $n=5$.",
+            steps: [
+              "$\\Delta x=2$, đọc đồ thị: $f(0)=4, f(2)=6, f(4)=6, f(6)=4, f(8)=4, f(10)=5$ <span class='pts-badge'>[4 pts]</span>",
+              "$$T_5=\\frac{2}{2}\\big[4+2(6+6+4+4)+5\\big]=49$$ <span class='pts-badge'>[6 pts]</span>"
+            ],
+            answer: "$T_5=49$"
+          }
+        ]
+      },
+      {
+        id: "off-2025-hk3",
+        short: "HK3 2024–25",
+        title: "Semester 3, 2024–25 (Tiêu đề ghi Midterm — Cấu trúc Final)",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 11/08/2025",
+        note: "Lưu ý: tiêu đề đề ghi Midterm nhưng 10 câu/120 phút bao quát toàn bộ kiến thức Final. Giải bổ sung theo phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [1],
+            prompt: "Find $\\lim_{x\\to 0}\\frac{\\tan x-e^x+1}{x+1-e^{x^2}}$.",
+            steps: ["Dạng $\\frac{0}{0}$, áp dụng L'Hôpital: $$\\lim_{x\\to 0}\\frac{\\sec^2 x-e^x}{1-2xe^{x^2}}=\\frac{1-1}{1}=0$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$0$"
+          },
+          {
+            num: "Q2", types: [8],
+            prompt: "Use Newton's method for $\\sqrt[3]{7}$, $x_0=2$, to 8 decimal places.",
+            steps: ["$f(x)=x^3-7, f'(x)=3x^2$: $x_1=\\frac{23}{12}\\approx 1.91666667, x_2=\\frac{18215}{9522}\\approx 1.91293846, x_3\\approx 1.91293118$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$1.91293118$"
+          },
+          {
+            num: "Q3", types: [9],
+            prompt: "Suppose $f$ is differentiable, $f(2)=3$, and $1\\le f'(x)\\le 4$ on $[2,6]$. Find min and max possible values of $f(6)$.",
+            steps: [
+              "Theo Định lý MVT trên $[2,6]$, $\\exists c\\in(2,6): f(6)-3=4f'(c)$ <span class='pts-badge'>[5 pts]</span>",
+              "Do $1\\le f'(c)\\le 4 \\implies 4\\le f(6)-3\\le 16 \\implies 7\\le f(6)\\le 19$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "GTNN $=7$, GTLN $=19$"
+          },
+          {
+            num: "Q4", types: [5],
+            prompt: "Let $f(x)=\\int_{\\sin x}^{x^3}\\ln(1+t^2)\\,dt$. Find $f'(x)$.",
+            steps: ["Tách cận qua $0$, áp dụng FTC1 + Chain Rule: $$f'(x)=3x^2\\ln(1+x^6)-\\cos x\\ln(1+\\sin^2 x)$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$3x^2\\ln(1+x^6)-\\cos x\\ln(1+\\sin^2 x)$"
+          },
+          {
+            num: "Q5", types: [7],
+            prompt: "Use Trapezoidal Rule with $n=4$ for $\\int_1^2\\frac{1}{1+\\ln x}\\,dx$ (4 decimal places).",
+            steps: [
+              "$\\Delta x=0.25$, nút $1,1.25,1.5,1.75,2$; $f=[1,0.817566,0.711508,0.641184,0.590616]$ <span class='pts-badge'>[5 pts]</span>",
+              "$T_4=\\frac{0.25}{2}[1+2(2.170257)+0.590616]\\approx 0.7414$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$T_4\\approx 0.7414$"
+          },
+          {
+            num: "Q6", types: [2],
+            prompt: "Determine convergence and evaluate $\\int_1^\\infty\\frac{\\ln x}{x^2}\\,dx$.",
+            steps: ["Loại 1 + từng phần ($u=\\ln x, dv=x^{-2}dx$): $$\\lim_{t\\to\\infty}\\left[-\\frac{\\ln x}{x}-\\frac{1}{x}\\right]_1^t=\\lim_{t\\to\\infty}\\left(1-\\frac{\\ln t}{t}-\\frac{1}{t}\\right)=1$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Hội tụ về $1$"
+          },
+          {
+            num: "Q7", types: [4],
+            prompt: "Find the area bounded by $4x+y^2=12$ and $x=y$.",
+            steps: [
+              "Đổi thành $x=3-\\frac{y^2}{4}$; giao điểm $y^2+4y-12=0 \\implies y=-6, 2$ <span class='pts-badge'>[3 pts]</span>",
+              "$$A=\\int_{-6}^2\\left(3-\\frac{y^2}{4}-y\\right)dy=\\left[3y-\\frac{y^3}{12}-\\frac{y^2}{2}\\right]_{-6}^2=\\frac{10}{3}-(-18)=\\frac{64}{3}$$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$A=\\frac{64}{3}$"
+          },
+          {
+            num: "Q8", types: [4],
+            prompt: "Region bounded by $y=-x^2+6x-8$ and $x$-axis rotated about $y$-axis. Find volume.",
+            steps: [
+              "Giao trục $x$: $x=2, 4$ <span class='pts-badge'>[3 pts]</span>",
+              "Cylindrical Shells: $$V=2\\pi\\int_2^4 x(-x^2+6x-8)\\,dx=2\\pi\\left[-\\frac{x^4}{4}+2x^3-4x^2\\right]_2^4=2\\pi(0-(-4))=8\\pi$$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$V=8\\pi$"
+          },
+          {
+            num: "Q9", types: [10],
+            prompt: "Lighthouse $3\\text{ km}$ offshore rotates at $4\\text{ rev/min}$. How fast is beam moving along shoreline at $1\\text{ km}$ from $P$?",
+            steps: [
+              "$\\frac{d\\theta}{dt}=8\\pi\\text{ rad/phút}$, $x=3\\tan\\theta \\implies \\frac{dx}{dt}=3\\sec^2\\theta\\frac{d\\theta}{dt}$ <span class='pts-badge'>[5 pts]</span>",
+              "Khi $x=1 \\Rightarrow \\tan\\theta=\\frac{1}{3}, \\sec^2\\theta=\\frac{10}{9} \\Rightarrow \\frac{dx}{dt}=3\\cdot\\frac{10}{9}\\cdot 8\\pi=\\frac{80\\pi}{3}\\approx 83.78\\text{ km/phút}$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$\\frac{80\\pi}{3}\\approx 83.78\\text{ km/phút}$"
+          },
+          {
+            num: "Q10", types: [3],
+            prompt: "Person $50\\text{ m}$ from shore runs ($5\\text{ m/s}$) and swims ($2\\text{ m/s}$) to a boat $100\\text{ m}$ offshore. Find optimal point.",
+            steps: ["<em>Lưu ý đề thiếu khoảng cách ngang $D$ dọc bờ.</em> Tổng quát: $T(x)=\\frac{\\sqrt{x^2+50^2}}{5}+\\frac{\\sqrt{(D-x)^2+100^2}}{2}$, điều kiện cực tiểu là Định luật Snell: $\\frac{x}{5\\sqrt{x^2+50^2}}=\\frac{D-x}{2\\sqrt{(D-x)^2+100^2}}$ (nếu $D=0$ đi thẳng $x=0$). Nếu dạng chuẩn SGK chạy dọc bờ $D=50\\text{ m}$ ($T(x)=\\frac{x}{5}+\\frac{\\sqrt{(50-x)^2+100^2}}{2}$): $50-x=\\frac{200}{\\sqrt{21}}\\approx 43.64\\text{ m}$ ($x\\approx 6.36\\text{ m}$) <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Theo Snell (dạng $D=50\\text{ m}$: $x\\approx 6.36\\text{ m}$)"
+          }
+        ]
+      },
+      {
+        id: "off-2026-hk1",
+        short: "HK1 2025–26",
+        title: "Final Examination — Semester 1, 2025–26",
+        kind: "official",
+        duration: "120 phút",
+        date: "Ngày thi: 07/01/2026",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [7],
+            prompt: "Oil leak rate $r(t)$ on $[0,5]$: $0,0.94,1.47,1.77,1.95,2.04,2.10,2.13,2.15,2.16,2.17$. Estimate total oil leaked by Trapezoidal Rule.",
+            steps: [
+              "$n=10, \\Delta t=0.5$. Tổng 9 nút giữa: $16.71$ <span class='pts-badge'>[3 pts]</span>",
+              "$T_{10}=\\frac{0.5}{2}[0+2(16.71)+2.17]=0.25\\times 35.59=8.8975\\text{ L}$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$8.8975\\text{ L}$"
+          },
+          {
+            num: "Q2", types: [2],
+            prompt: "Evaluate $\\int_2^\\infty\\frac{1}{x(\\ln x)^3}\\,dx$.",
+            steps: ["Loại 1, đổi biến $u=\\ln x$: $$\\lim_{t\\to\\infty}\\left[-\\frac{1}{2u^2}\\right]_{\\ln 2}^{\\ln t}=\\lim_{t\\to\\infty}\\left(\\frac{1}{2(\\ln 2)^2}-\\frac{1}{2(\\ln t)^2}\\right)=\\frac{1}{2(\\ln 2)^2}\\approx 1.0407$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Hội tụ về $\\frac{1}{2(\\ln 2)^2}$"
+          },
+          {
+            num: "Q3", types: [3],
+            prompt: "Listening percentage $f(x)=\\frac{1}{8}(-2x^3+27x^2-108x+240)$ on $[0,7]$ (hours after 5:00 P.M.). Find max and min times.",
+            steps: [
+              "$f'(x)=-\\frac{3}{4}(x-3)(x-6)=0 \\implies x=3, 6$ <span class='pts-badge'>[4 pts]</span>",
+              "Closed Interval Method: $f(0)=30\\%, f(3)=13.125\\%, f(6)=16.5\\%, f(7)=15.125\\%$ <span class='pts-badge'>[3 pts]</span>",
+              "(a) Lớn nhất $30\\%$ lúc 5:00 P.M. ($x=0$); (b) Ít nhất $13.125\\%$ lúc 8:00 P.M. ($x=3$) <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "Max $30\\%$ (5:00 PM); Min $13.125\\%$ (8:00 PM)"
+          },
+          {
+            num: "Q4", types: [1],
+            prompt: "Find $\\lim_{x\\to 0}\\frac{2x\\sin x-e^{x^2}+1}{x+1-e^{x^2}}$.",
+            steps: ["Dạng $\\frac{0}{0}$, áp dụng L'Hôpital: $$\\lim_{x\\to 0}\\frac{2\\sin x+2x\\cos x-2xe^{x^2}}{1-2xe^{x^2}}=\\frac{0}{1}=0$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$0$"
+          },
+          {
+            num: "Q5", types: [1, 5],
+            prompt: "Use L'Hôpital's rule to find $\\lim_{x\\to 0}\\frac{\\int_1^{x^2+1}\\sqrt{t^4+1}\\,dt}{\\sin(x^2)}$.",
+            steps: ["Dạng $\\frac{0}{0}$, L'Hôpital + FTC1: $$\\lim_{x\\to 0}\\frac{2x\\sqrt{(x^2+1)^4+1}}{2x\\cos(x^2)}=\\lim_{x\\to 0}\\frac{\\sqrt{(x^2+1)^4+1}}{\\cos(x^2)}=\\sqrt{2}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\sqrt{2}$"
+          },
+          {
+            num: "Q6", types: [11, 7],
+            prompt: "Estimate arc length of $y=x^2$ on $[0,2]$ using Trapezoidal Rule with $n=5$.",
+            steps: [
+              "$L=\\int_0^2\\sqrt{1+4x^2}\\,dx$ <span class='pts-badge'>[3 pts]</span>",
+              "$n=5, \\Delta x=0.4$; $g=[1,1.280625,1.886796,2.600000,3.352611,4.123106]$ <span class='pts-badge'>[4 pts]</span>",
+              "$T_5=0.2[1+2(9.120032)+4.123106]\\approx 4.6726$ <span class='pts-badge'>[3 pts]</span>"
+            ],
+            answer: "$T_5\\approx 4.6726$"
+          },
+          {
+            num: "Q7", types: [9],
+            prompt: "Suppose $f'(x)>1$ for all $x>0$ and $f(0)=0$. Use MVT to show $f(x)>x$ for all $x>0$.",
+            steps: ["Áp dụng MVT trên $[0,x]$ ($x>0$): tồn tại $c\\in(0,x)$ sao cho $$\\frac{f(x)-f(0)}{x-0}=f'(c)>1 \\implies \\frac{f(x)}{x}>1 \\implies f(x)>x$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "ĐPCM theo MVT"
+          },
+          {
+            num: "Q8", types: [6],
+            prompt: "Evaluate $\\int_4^5\\frac{4x-2}{x^2-5x+6}\\,dx$.",
+            steps: [
+              "Phân tích hữu tỉ: $\\frac{4x-2}{(x-2)(x-3)}=\\frac{-6}{x-2}+\\frac{10}{x-3}$ <span class='pts-badge'>[5 pts]</span>",
+              "$$\\big[-6\\ln|x-2|+10\\ln|x-3|\\big]_4^5=(-6\\ln 3+10\\ln 2)-(-6\\ln 2)=16\\ln 2-6\\ln 3$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "$16\\ln 2-6\\ln 3$"
+          },
+          {
+            num: "Q9", types: [4],
+            prompt: "Region $R$ bounded by $f(x)=\\sqrt{x+1}, y=0, x=0, x=3$. (a) Volume about $Ox$. (b) Volume about $Oy$ (shells).",
+            steps: [
+              "<strong>(a)</strong> Disc quanh $Ox$: $$V_x=\\pi\\int_0^3(x+1)\\,dx=\\pi\\left[\\frac{x^2}{2}+x\\right]_0^3=\\frac{15\\pi}{2}$$ <span class='pts-badge'>[5 pts]</span>",
+              "<strong>(b)</strong> Shells quanh $Oy$ ($u=x+1$): $$V_y=2\\pi\\int_0^3 x\\sqrt{x+1}\\,dx=2\\pi\\int_1^4(u^{3/2}-u^{1/2})\\,du=2\\pi\\left[\\frac{2}{5}u^{5/2}-\\frac{2}{3}u^{3/2}\\right]_1^4=\\frac{232\\pi}{15}$$ <span class='pts-badge'>[5 pts]</span>"
+            ],
+            answer: "(a) $\\frac{15\\pi}{2}$; (b) $\\frac{232\\pi}{15}$"
+          },
+          {
+            num: "Q10", types: [10],
+            prompt: "Sphere radius increases at $4\\text{ mm/s}$. How fast is volume increasing when diameter is $80\\text{ mm}$?",
+            steps: [
+              "Đường kính $80\\text{ mm}\\Rightarrow r=40\\text{ mm}$ <span class='pts-badge'>[3 pts]</span>",
+              "$$\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt}=4\\pi(40)^2(4)=25600\\pi\\approx 80{,}424.77\\text{ mm}^3/\\text{s}$$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$25600\\pi\\approx 80{,}424.77\\text{ mm}^3/\\text{s}$"
+          }
+        ]
+      },
+      {
+        id: "off-2026-hk2",
+        short: "HK2 2025–26",
+        title: "Final Examination — Semester 2, 2025–26",
+        kind: "official",
+        duration: "120 phút",
+        date: "Tháng 6/2026",
+        note: "Giải bổ sung theo đúng phương pháp Paper A & B.",
+        questions: [
+          {
+            num: "Q1", types: [3],
+            prompt: "Let $f(x)=x^3-3x+1$. Find increasing/decreasing intervals and all local maxima and minima.",
+            steps: [
+              "$f'(x)=3(x-1)(x+1)=0 \\implies x=\\pm 1$. Đồng biến trên $(-\\infty,-1)$ và $(1,\\infty)$, nghịch biến trên $(-1,1)$ <span class='pts-badge'>[6 pts]</span>",
+              "CĐ tại $x=-1$ ($f(-1)=3$), CT tại $x=1$ ($f(1)=-1$) <span class='pts-badge'>[4 pts]</span>"
+            ],
+            answer: "CĐ $(-1,3)$, CT $(1,-1)$"
+          },
+          {
+            num: "Q2", types: [3],
+            prompt: "Open-top rectangular box with square base holds $500\\text{ cm}^3$. Find dimensions minimizing material.",
+            steps: [
+              "Cạnh đáy $x$, cao $h$: $x^2h=500 \\Rightarrow h=\\frac{500}{x^2}$, diện tích $S(x)=x^2+\\frac{2000}{x}$ ($x>0$) <span class='pts-badge'>[4 pts]</span>",
+              "$S'(x)=2x-\\frac{2000}{x^2}=0 \\implies x=10\\text{ cm}, h=5\\text{ cm}$ <span class='pts-badge'>[4 pts]</span>",
+              "$S''(x)=2+\\frac{4000}{x^3}>0 \\Rightarrow$ cực tiểu tuyệt đối ($S_{\\min}=300\\text{ cm}^2$) <span class='pts-badge'>[2 pts]</span>"
+            ],
+            answer: "$10\\text{ cm}\\times 10\\text{ cm}\\times 5\\text{ cm}$"
+          },
+          {
+            num: "Q3", types: [9],
+            prompt: "Verify MVT applies to $f(x)=x^2$ on $[1,3]$ and find all $c\\in(1,3)$.",
+            steps: [
+              "Đa thức liên tục trên $[1,3]$ và khả vi trên $(1,3) \\Rightarrow$ thỏa mãn MVT <span class='pts-badge'>[4 pts]</span>",
+              "$f'(c)=2c=\\frac{f(3)-f(1)}{3-1}=\\frac{9-1}{2}=4 \\implies c=2\\in(1,3)$ <span class='pts-badge'>[6 pts]</span>"
+            ],
+            answer: "$c=2$"
+          },
+          {
+            num: "Q4", types: [1],
+            prompt: "Find $\\lim_{x\\to 0}\\frac{e^{2x}-1}{\\sin x}$.",
+            steps: ["Dạng $\\frac{0}{0}$, áp dụng L'Hôpital: $$\\lim_{x\\to 0}\\frac{2e^{2x}}{\\cos x}=\\frac{2}{1}=2$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$2$"
+          },
+          {
+            num: "Q5", types: [6],
+            prompt: "Evaluate $\\int_0^1\\frac{2x}{1+x^2}\\,dx$.",
+            steps: ["Đổi biến $u=1+x^2, du=2x\\,dx$, cận $1\\to 2$: $$[\\ln u]_1^2=\\ln 2\\approx 0.6931$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\ln 2\\approx 0.6931$"
+          },
+          {
+            num: "Q6", types: [2],
+            prompt: "Evaluate $\\int_0^\\infty e^{-3x}\\,dx$.",
+            steps: ["Loại 1: $$\\lim_{t\\to\\infty}\\left[-\\frac{1}{3}e^{-3x}\\right]_0^t=\\lim_{t\\to\\infty}\\left(\\frac{1}{3}-\\frac{1}{3}e^{-3t}\\right)=\\frac{1}{3}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "Hội tụ về $\\frac{1}{3}$"
+          },
+          {
+            num: "Q7", types: [6],
+            prompt: "Evaluate $\\int_1^e\\ln x\\,dx$.",
+            steps: ["Từng phần $u=\\ln x, dv=dx$: $$[x\\ln x]_1^e-\\int_1^e dx=e-(e-1)=1$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$1$"
+          },
+          {
+            num: "Q8", types: [4],
+            prompt: "Find area enclosed by $y=x^2$ and $y=2x$.",
+            steps: [
+              "Giao điểm: $x=0, 2$ <span class='pts-badge'>[3 pts]</span>",
+              "$$A=\\int_0^2(2x-x^2)\\,dx=\\left[x^2-\\frac{x^3}{3}\\right]_0^2=\\frac{4}{3}$$ <span class='pts-badge'>[7 pts]</span>"
+            ],
+            answer: "$A=\\frac{4}{3}$"
+          },
+          {
+            num: "Q9", types: [4],
+            prompt: "Volume of solid rotating $y=\\sqrt{x}, y=0, x=1$ about $x$-axis.",
+            steps: ["Disc method: $$V=\\pi\\int_0^1(\\sqrt{x})^2\\,dx=\\pi\\left[\\frac{x^2}{2}\\right]_0^1=\\frac{\\pi}{2}$$ <span class='pts-badge'>[10 pts]</span>"],
+            answer: "$\\frac{\\pi}{2}$"
+          },
+          {
+            num: "Q10", types: [7],
+            prompt: "Use Simpson's Rule with $n=4$ to approximate $\\int_0^2\\frac{1}{1+x}\\,dx$.",
+            steps: [
+              "$\\Delta x=0.5$, nút $0,0.5,1,1.5,2$: $f=[1,\\frac{2}{3},\\frac{1}{2},\\frac{2}{5},\\frac{1}{3}]$ <span class='pts-badge'>[4 pts]</span>",
+              "$$S_4=\\frac{0.5}{3}\\left[1+4\\left(\\frac{2}{3}\\right)+2\\left(\\frac{1}{2}\\right)+4\\left(\\frac{2}{5}\\right)+\\frac{1}{3}\\right]=\\frac{1}{6}\\cdot\\frac{33}{5}=1.1$$ <span class='pts-badge'>[6 pts]</span>"
+            ],
+            answer: "$S_4=1.1$"
+          }
+        ]
+      }
+    ];
+
+    // ================= 3. DỮ LIỆU KHUNG PHƯƠNG PHÁP (TAB 4) =================
+    const CHEATSHEET = [
+      { title: "1. Quy tắc L'Hôpital", formula: "$$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$$", note: "Chỉ áp dụng cho dạng $\\frac{0}{0}$ hoặc $\\frac{\\pm\\infty}{\\infty}$. Dạng $0\\cdot\\infty$ đổi thành $\\frac{f}{1/g}$; dạng $0^0, 1^\\infty, \\infty^0$ lấy $\\ln y$." },
+      { title: "2. FTC1 (Đạo hàm tích phân)", formula: "$$\\frac{d}{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt=f(v(x))\\cdot v'(x)-f(u(x))\\cdot u'(x)$$", note: "Nhớ ghi rõ tách cận qua hằng số (nếu cả 2 cận chứa $x$) và nhân đạo hàm hàm hợp (Chain Rule)." },
+      { title: "3. Đổi biến & Từng phần", formula: "$$\\int u\\,dv=uv-\\int v\\,du$$", note: "Đổi biến tích phân xác định phải đổi luôn cận mới. Từng phần ưu tiên chọn $u$ theo LIATE ($\\ln$, đại số, lượng giác, mũ)." },
+      { title: "4. Tích phân hữu tỉ", formula: "$$\\frac{P(x)}{(x-a)(x-b)}=\\frac{A}{x-a}+\\frac{B}{x-b}$$", note: "Bậc tử $\\ge$ bậc mẫu thì chia đa thức trước. Mẫu bậc 2 vô nghiệm thực dùng dạng $\\frac{Bx+C}{x^2+px+q}$ và hoàn thành bình phương." },
+      { title: "5. Tích phân suy rộng (Loại 1 & 2)", formula: "$$\\int_a^\\infty f=\\lim_{t\\to\\infty}\\int_a^t f, \\quad \\int_0^b f=\\lim_{t\\to 0^+}\\int_t^b f$$", note: "Bắt buộc viết dưới dạng giới hạn $\\lim_{t\\to\\infty}$ hoặc $\\lim_{t\\to a^+}$ trước khi lấy nguyên hàm." },
+      { title: "6. Diện tích & Thể tích tròn xoay", formula: "$$V_{\\text{disc}}=\\pi\\int_a^b(R^2-r^2)\\,dx, \\quad V_{\\text{shell}}=2\\pi\\int_a^b x\\cdot h(x)\\,dx$$", note: "Ghi rõ giao điểm, đường nằm trên/dưới (hoặc phải/trái khi tích phân theo $y$) trước khi lập tích phân." },
+      { title: "7. Closed Interval Method & MVT/Rolle", formula: "$$f'(c)=\\frac{f(b)-f(a)}{b-a}, \\quad c\\in(a,b)$$", note: "Kiểm tra điều kiện liên tục trên $[a,b]$, khả vi trên $(a,b)$. Tìm cực trị tuyệt đối trên $[a,b]$ phải so sánh cả 2 đầu mút." },
+      { title: "8. Tốc độ liên quan (Related Rates)", formula: "$$V=\\frac{4}{3}\\pi r^3 \\implies \\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt}$$", note: "Lập phương trình liên hệ trước, đạo hàm theo $t$ sau, rồi mới thế giá trị tại thời điểm cần tìm." },
+      { title: "9. Trapezoidal & Simpson's Rule", formula: "$$T_n=\\frac{\\Delta x}{2}[y_0+2y_1+\\dots+2y_{n-1}+y_n]$$ $$S_n=\\frac{\\Delta x}{3}[y_0+4y_1+2y_2+\\dots+4y_{n-1}+y_n]$$", note: "Simpson bắt buộc $n$ chẵn. Chú ý đổi đơn vị thời gian cho khớp với vận tốc (phút $\\to$ giờ)." },
+      { title: "10. Newton, Arc Length & Net Change", formula: "$$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}, \\quad L=\\int_a^b\\sqrt{1+(y')^2}\\,dx$$ $$f_{\\text{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,dx$$", note: "Newton nhớ kiểm tra $f'(x_0)\\neq 0$ và để máy tính ở chế độ Radian nếu có hàm lượng giác." }
+    ];
+
+    // ================= 4. STATE & HELPER FUNCTIONS =================
+    let statSource = "all";
+    let typeSource = "all";
+    let selectedTypeId = 0; // 0 = all
+    let selectedPaperId = "paper-a";
+
+    function renderMath(el = document.body) {
+      try {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (e) {
+        console.warn("KaTeX render error:", e);
+      }
+    }
+
+    function getAllFlatQuestions() {
+      const arr = [];
+      PAPERS.forEach(p => {
+        p.questions.forEach(q => {
+          arr.push({ paperId: p.id, paperShort: p.short, paperKind: p.kind, ...q });
+        });
+      });
+      return arr;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".main-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      const panel = document.getElementById("tab-" + tabId);
+      if (panel) {
+        panel.classList.remove("hidden");
+        renderMath(panel);
+      }
+    }
+
+    // ================= 5. RENDER TAB 1 =================
+    function setStatSource(src) {
+      statSource = src;
+      document.querySelectorAll("#statSourceBtns button").forEach(b => {
+        b.classList.remove("chip-active", "chip-active-amber");
+        if (b.dataset.src === src) {
+          b.classList.add(src === "practice" ? "chip-active-amber" : "chip-active");
+        }
+      });
+      renderOverview();
+    }
+
+    function renderOverview() {
+      const denom = statSource === "all" ? 9 : statSource === "official" ? 7 : 2;
+      const qTotal = denom * 10;
+      const counts = TYPES.map(t => ({
+        ...t,
+        val: statSource === "all" ? (t.offCount + t.pracCount) : statSource === "official" ? t.offCount : t.pracCount
+      }));
+      const certainCount = counts.filter(c => c.val === denom).length;
+
+      document.getElementById("kpiPapers").textContent = denom;
+      document.getElementById("kpiPapersSub").textContent = statSource === "all" ? "7 chính thức + 2 luyện tập" : statSource === "official" ? "Đề thi chính thức (120 phút)" : "Đề luyện tập A & B (90 phút)";
+      document.getElementById("kpiQuestions").textContent = qTotal;
+      document.getElementById("kpiCertain").textContent = certainCount;
+
+      const sorted = [...counts].sort((a, b) => b.val - a.val);
+      const chart = document.getElementById("overviewBarChart");
+      chart.innerHTML = sorted.map(item => {
+        const pct = ((item.val / denom) * 100).toFixed(1);
+        const color = item.val === denom ? "bg-rose-500" : (item.val / denom) >= 0.75 ? "bg-amber-500" : (item.val / denom) >= 0.5 ? "bg-official" : "bg-slate-400";
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 cursor-pointer group" onclick="jumpToType(${item.id})">
+            <div class="sm:w-72 shrink-0 text-xs sm:text-sm font-medium text-slate-700 sm:text-right group-hover:text-official truncate" title="${item.name}">
+              ${item.id}. ${item.name}
+            </div>
+            <div class="flex-1 flex items-center gap-2.5">
+              <div class="flex-1 h-6 bg-slate-100 rounded-md overflow-hidden">
+                <div class="bar-fill h-full ${color} rounded-md" style="width:${pct}%"></div>
+              </div>
+              <div class="w-24 shrink-0 text-xs font-bold text-slate-800 tabular-nums">${item.val}/${denom} (${pct}%)</div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = TYPES.map(t => {
+        const total = t.offCount + t.pracCount;
+        const missing = t.sampleStatus.includes("Chưa có") || t.sampleStatus.includes("thiếu");
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer" onclick="jumpToType(${t.id})">
+            <td class="px-4 py-3 font-bold text-slate-500">${t.id}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900">${t.name}</td>
+            <td class="px-4 py-3 text-center font-bold text-official">${t.offCount}/7</td>
+            <td class="px-4 py-3 text-center font-bold text-practice">${t.pracCount}/2</td>
+            <td class="px-4 py-3 text-center font-extrabold text-slate-900">${total}/9</td>
+            <td class="px-4 py-3 text-xs text-slate-600">${t.sems}</td>
+            <td class="px-4 py-3 text-xs font-semibold ${missing ? "text-amber-700" : "text-emerald-700"}">${t.sampleStatus}</td>
+          </tr>`;
+      }).join("");
+
+      renderMath(document.getElementById("tab-overview"));
+    }
+
+    function jumpToType(typeId) {
+      selectedTypeId = typeId;
+      switchTab("byType");
+      renderTypeChips();
+      renderByType();
+    }
+
+    // ================= 6. RENDER TAB 2 =================
+    function setTypeSource(src) {
+      typeSource = src;
+      document.querySelectorAll("#typeSourceBtns button").forEach(b => {
+        b.classList.remove("chip-active", "chip-active-amber");
+        if (b.dataset.tsrc === src) b.classList.add(src === "practice" ? "chip-active-amber" : "chip-active");
+      });
+      renderByType();
+    }
+
+    function renderTypeChips() {
+      const container = document.getElementById("typeChips");
+      const allBtn = `<button onclick="selectTypeChip(0)" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${selectedTypeId === 0 ? "chip-active" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}">Tất cả 12 dạng</button>`;
+      const chips = TYPES.map(t => `<button onclick="selectTypeChip(${t.id})" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${selectedTypeId === t.id ? "chip-active" : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"}">${t.id}. ${t.name}</button>`).join("");
+      container.innerHTML = allBtn + chips;
+    }
+
+    function selectTypeChip(id) {
+      selectedTypeId = id;
+      renderTypeChips();
+      renderByType();
+    }
+
+    function renderByType() {
+      const qText = (document.getElementById("typeSearchInput").value || "").trim().toLowerCase();
+      const all = getAllFlatQuestions();
+      const filtered = all.filter(q => {
+        const matchSrc = typeSource === "all" || q.paperKind === typeSource;
+        const matchType = selectedTypeId === 0 || q.types.includes(selectedTypeId);
+        const matchKw = !qText || q.paperShort.toLowerCase().includes(qText) || q.num.toLowerCase().includes(qText) || q.prompt.toLowerCase().includes(qText) || q.steps.join(" ").toLowerCase().includes(qText);
+        return matchSrc && matchType && matchKw;
+      });
+
+      document.getElementById("typeCountStatus").textContent = `Đang hiển thị ${filtered.length} / ${all.length} câu hỏi`;
+      const list = document.getElementById("typeQuestionsList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((q, idx) => {
+        const isPrac = q.paperKind === "practice";
+        const typeNames = q.types.map(id => {
+          const found = TYPES.find(t => t.id === id);
+          return found ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-semibold">Dạng ${id}</span>` : "";
+        }).join(" ");
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase ${isPrac ? "bg-practice text-white" : "bg-official text-white"}">${isPrac ? "LUYỆN TẬP" : "CHÍNH THỨC"}</span>
+                <span class="text-sm font-bold text-slate-900">${q.paperShort} — ${q.num}</span>
+                ${typeNames}
+              </div>
+              <div class="math-scroll text-sm sm:text-base text-slate-800 leading-relaxed">${q.prompt}</div>
+              <button onclick="toggleInlineSol('tsol-${idx}')" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors ${isPrac ? "border-practice-border bg-practice-light text-practice-dark hover:bg-amber-100" : "border-official-border bg-official-light text-official hover:bg-blue-100"}">
+                Hiện / Ẩn lời giải tự luận
+              </button>
+              <div id="tsol-${idx}" class="hidden pt-3 mt-2 border-t border-slate-100 space-y-2 text-sm text-slate-800 leading-relaxed">
+                <div class="text-xs font-bold uppercase tracking-wide ${isPrac ? "text-practice-dark" : "text-official"}">
+                  ${isPrac ? "Lời giải gốc Answer Key" : "Giải bổ sung theo đúng phương pháp Paper A & B"}
+                </div>
+                ${q.steps.map(s => `<div class="math-scroll pl-3 border-l-2 ${isPrac ? "border-practice" : "border-official"}">${s}</div>`).join("")}
+                <div class="${isPrac ? "ans-box-amber" : "ans-box"} text-sm">Đáp số: ${q.answer}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      renderMath(list);
+    }
+
+    function toggleInlineSol(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("hidden");
+      if (!el.classList.contains("hidden")) renderMath(el);
+    }
+
+    // ================= 7. RENDER TAB 3 =================
+    function renderPaperButtons() {
+      const container = document.getElementById("paperButtons");
+      container.innerHTML = PAPERS.map(p => {
+        const isActive = p.id === selectedPaperId;
+        const isPrac = p.kind === "practice";
+        const cls = isActive
+          ? (isPrac ? "chip-active-amber" : "chip-active")
+          : (isPrac ? "border-practice-border bg-practice-light text-practice-dark hover:bg-amber-100" : "border-official-border bg-official-light text-official hover:bg-blue-100");
+        return `<button onclick="selectPaper('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${cls}">${p.short}</button>`;
+      }).join("");
+    }
+
+    function selectPaper(id) {
+      selectedPaperId = id;
+      renderPaperButtons();
+      renderActivePaper();
+    }
+
+    function renderActivePaper() {
+      const p = PAPERS.find(x => x.id === selectedPaperId) || PAPERS[0];
+      const isPrac = p.kind === "practice";
+      document.getElementById("paperHeaderBanner").innerHTML = `
+        <div class="rounded-2xl border p-4 sm:p-5 ${isPrac ? "bg-practice-light border-practice-border" : "bg-official-light border-official-border"}">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${isPrac ? "bg-practice" : "bg-official"}">${isPrac ? "Lời giải gốc Answer Key" : "Giải bổ sung theo đúng phương pháp Paper A & B"}</span>
+            <span class="text-xs font-semibold text-slate-600">${p.duration} • ${p.date} • ${p.questions.length} câu</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">${p.title}</h3>
+          <p class="text-xs sm:text-sm ${isPrac ? "text-amber-900" : "text-slate-700"} mt-1">${p.note}</p>
+        </div>`;
+
+      const list = document.getElementById("paperQuestionsList");
+      list.innerHTML = p.questions.map((q, idx) => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 h-7 rounded-lg text-xs font-bold text-white ${isPrac ? "bg-practice" : "bg-official"}">${q.num}</span>
+              ${q.types.map(tId => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Dạng ${tId}</span>`).join("")}
+            </div>
+            <button onclick="toggleInlineSol('psol-${idx}')" class="no-print text-xs font-semibold ${isPrac ? "text-practice-dark" : "text-official"} hover:underline">Ẩn / Hiện lời giải</button>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="math-scroll text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${q.prompt}</div>
+            <div id="psol-${idx}" class="pt-3 border-t border-slate-100 space-y-2 text-sm text-slate-800 leading-relaxed">
+              ${q.steps.map(s => `<div class="math-scroll pl-3 border-l-2 ${isPrac ? "border-practice" : "border-official"}">${s}</div>`).join("")}
+              <div class="${isPrac ? "ans-box-amber" : "ans-box"} text-sm">Đáp số: ${q.answer}</div>
+            </div>
+          </div>
+        </article>`).join("");
+      renderMath(list);
+    }
+
+    function toggleAllPaperSolutions(open) {
+      document.querySelectorAll("[id^='psol-']").forEach(el => {
+        el.classList.toggle("hidden", !open);
+        if (open) renderMath(el);
+      });
+    }
+
+    // ================= 8. RENDER TAB 4 =================
+    function renderCheatsheet() {
+      const grid = document.getElementById("cheatsheetGrid");
+      grid.innerHTML = CHEATSHEET.map(c => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
+          <h3 class="font-bold text-official text-sm sm:text-base">${c.title}</h3>
+          <div class="math-scroll bg-slate-50 rounded-xl border border-slate-100 px-3 py-2 text-slate-900">${c.formula}</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.note}</p>
+        </article>`).join("");
+      renderMath(grid);
+    }
+
+    // ================= 9. KHỞI TẠO =================
+    function initAll() {
+      renderOverview();
+      renderTypeChips();
+      renderByType();
+      renderPaperButtons();
+      renderActivePaper();
+      renderCheatsheet();
+      renderMath(document.body);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initAll();
+      setTimeout(() => renderMath(document.body), 350);
+    });
+    window.addEventListener("load", () => renderMath(document.body));
+  </script>
+</body>
+</html>
